@@ -140,7 +140,7 @@ document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='q'){q=t.value;list()}
  else if(t.dataset.date){const key=t.dataset.date;const iso=clToISO(t.value);ed['_'+key+'Draft']=t.value;if(iso){ed[key]=iso;if(ed.sameDate&&key==='d1')ed.d2=iso}}
- else if(t.dataset.i){const i=t.dataset.i;ed[i]=i==='n'?(t.value.trim()===''?0:(Number(t.value.replace(',','.'))||0)):t.value;if(i==='e')sheet()}
+ else if(t.dataset.i){const i=t.dataset.i;ed[i]=i==='n'?t.value:t.value;if(i==='e')sheet()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='same-date'){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2)}sheet()}});
 const RV={};;
