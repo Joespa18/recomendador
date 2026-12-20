@@ -13,6 +13,9 @@ La v0.4 está publicada en GitHub Pages. Usa una aplicación estática, JavaScri
 ### Estados y próximo elemento
 - Películas: estados relevantes `pendiente`, `visto`, `incompleta`, `abandonado` y `descartado`. No se usa «en curso» como estado de película.
 - La sección de películas se titula **«Mi próxima película»** y muestra el título que ocupa el puesto número uno en la cola de películas.
+- La sección de libros se titula **«Mi próxima lectura»** y muestra el título que ocupa el puesto número uno en la cola de lectura.
+- Tanto el elemento destacado como cada elemento de la cola completa muestran un porcentaje de afinidad estimado con el mismo criterio usado en las sugerencias. Si faltan géneros/temas, se indica que no hay datos suficientes.
+- La afinidad es una señal orientativa, no una probabilidad de satisfacción.
 - Libros mantienen `pendiente`, `en curso`, `leído`, `abandonado` y `descartado`, además de su cola.
 - La sección de libros se titula **«Mi próxima lectura»** y muestra el libro con prioridad número uno de la cola de lectura.
 - No confundir el siguiente elemento con la cola completa. La prioridad 1 determina qué título se destaca; la gestión/reordenamiento de la cola puede permanecer disponible en su sección correspondiente.
@@ -38,7 +41,8 @@ La búsqueda muestra coincidencias y el usuario elige cuál aplicar. Se deben pr
 1. Un respaldo de la biblioteca se puede exportar antes de actualizar.
 2. Los registros existentes, IDs, puntuaciones, comentarios y fechas sobreviven a la actualización.
 3. La nota `8,5` y `8.5` se guardan como el mismo valor numérico.
-4. Películas no aparecen como «viendo ahora» ni se quedan en estado «en curso».
+4. Películas no aparecen como «viendo ahora» ni se quedan en estado «en curso»; los registros heredados en ese estado pasan a «incompleta» sin perder sus fechas ni otros campos.
+4a. La cola completa y el próximo elemento muestran el porcentaje de afinidad.
 5. Libros pueden permanecer «en curso».
 6. «Mi próxima película» y «Mi próxima lectura» muestran el elemento de prioridad 1, no una lista genérica.
 7. La búsqueda de metadatos es opcional y nunca bloquea el guardado manual.
