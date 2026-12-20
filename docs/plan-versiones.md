@@ -10,6 +10,8 @@ La v0.4 está publicada en GitHub Pages. Usa una aplicación estática, JavaScri
 
 ## v0.5 — Mejoras de uso y metadatos
 
+**Publicada como v0.5.2.** Se completaron los cambios de estados, cola, afinidad, formulario de notas/fechas y privacidad del repositorio. La búsqueda de metadatos y las pruebas manuales en navegador quedan explícitamente pendientes; no se consideran verificadas ni habilitadas en esta publicación.
+
 ### Estados y próximo elemento
 - Películas: estados relevantes `pendiente`, `visto`, `incompleta`, `abandonado` y `descartado`. No se usa «en curso» como estado de película.
 - La sección de películas se titula **«Mi próxima película»** y muestra el título que ocupa el puesto número uno en la cola de películas.
