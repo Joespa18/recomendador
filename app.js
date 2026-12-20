@@ -1,125 +1,14 @@
-const D=[{"k":"p","t":"La tortuga roja","o":"The Red Turtle","f":"película (animada)","e":"visto","n":9.0,"m":"","c":""},{"k":"p","t":"Big Fish & Begonia","o":"Big Fish & Begonia","f":"película (anime)","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"La vida de Chuck","o":"The Life of Chuck","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Querido Zachary","o":"Dear Zachary: A Letter to a Son About His Father","f":"documental","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"El hombre duplicado","o":"Enemy","f":"película","e":"visto","n":8.0,"m":"","c":""},{"k":"p","t":"Déjame salir","o":"Get Out","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Nightbitch","o":"Nightbitch","f":"película","e":"visto","n":7.0,"m":"","c":""},{"k":"p","t":"Demolición","o":"Demolition","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Nightcrawler","o":"Nightcrawler","f":"película","e":"visto","n":9.0,"m":"","c":""},{"k":"p","t":"Zodiaco","o":"Zodiac","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"La caída del halcón negro","o":"Black Hawk Down","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Pozos de ambición","o":"There Will Be Blood","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Dunkerque","o":"Dunkirk","f":"película","e":"incompleta","n":0,"m":"Me dormí; no la vi completa","c":""},{"k":"p","t":"El ilusionista","o":"L'Illusionniste","f":"película (animada)","e":"visto","n":10.0,"m":"","c":""},{"k":"p","t":"Un don excepcional","o":"Gifted","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Boyhood","o":"Boyhood","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Un hombre llamado Ove","o":"En man som heter Ove","f":"película","e":"visto","n":9.0,"m":"","c":""},{"k":"p","t":"El espejo","o":"Zerkalo (Mirror)","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"12 hombres sin piedad","o":"12 Angry Men","f":"película","e":"visto","n":9.0,"m":"","c":""},{"k":"p","t":"Entre besos y tiros","o":"Kiss Kiss Bang Bang","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Cuando Harry encontró a Sally","o":"When Harry Met Sally...","f":"película","e":"visto","n":7.0,"m":"","c":""},{"k":"p","t":"Hamnet","o":"Hamnet","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Incontrolable","o":"I Swear","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Proyecto Hail Mary","o":"Project Hail Mary","f":"película","e":"visto","n":10.0,"m":"","c":""},{"k":"p","t":"Sueños de trenes","o":"Train Dreams","f":"película","e":"visto","n":9.0,"m":"","c":""},{"k":"p","t":"Lo que le falta a esta estrella","o":"Lo que le falta a esta estrella","f":"película (anime)","e":"pendiente","n":0,"m":"","c":"Completar título original con la API"},{"k":"p","t":"Aftersun","o":"Aftersun","f":"película","e":"visto","n":8.0,"m":"","c":""},{"k":"p","t":"El sabor de las cerezas","o":"Ta'm e guilass (Taste of Cherry)","f":"película","e":"visto","n":8.0,"m":"","c":""},{"k":"p","t":"El recuerdo de Marine","o":"El recuerdo de Marine","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"The Drama","o":"The Drama","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"La habitación","o":"Room","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"El siglo del yo","o":"The Century of the Self","f":"documental","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Homebound","o":"Homebound","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Elskling","o":"Elskling","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"El secreto de Adaline","o":"The Age of Adaline","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Una pastelería en Tokio","o":"An (Sweet Bean Paste)","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Looper","o":"Looper","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Una historia sencilla","o":"The Straight Story","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Prisioneros","o":"Prisoners","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Columbus","o":"Columbus","f":"película","e":"visto","n":9.0,"m":"","c":""},{"k":"p","t":"Perfect Days","o":"Perfect Days","f":"película","e":"visto","n":10.0,"m":"","c":""},{"k":"p","t":"Burning","o":"Burning","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"El hilo fantasma","o":"Phantom Thread","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Las trillizas de Belleville","o":"Les Triplettes de Belleville","f":"película (animada)","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Tekkonkinkreet","o":"Tekkonkinkreet","f":"película (anime)","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Atrapado sin salida","o":"One Flew Over the Cuckoo's Nest","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Estamos todos bien","o":"Stanno tutti bene","f":"película","e":"pendiente","n":0,"m":"","c":"Versión italiana de 1990; existe remake de 2009"},{"k":"p","t":"Ramayana: El nacimiento de una leyenda","o":"Ramayana: Rise of a Legend","f":"película","e":"pendiente","n":0,"m":"","c":"Estreno 2026"},{"k":"p","t":"Otherlife","o":"Otherlife","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Votoms","o":"Soukou Kihei Votoms","f":"anime (serie)","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"You Can See Everything","o":"You Can See Everything","f":"película","e":"pendiente","n":0,"m":"","c":""},{"k":"p","t":"Los sueños de Kurosawa","o":"Yume (Dreams)","f":"película","e":"pendiente","n":0,"m":"","c":"Lo viste en YouTube"},{"k":"l","t":"El elemento","o":"Ken Robinson","f":"libro","e":"leído","n":8.0,"m":"","c":""},{"k":"l","t":"Muerte entre líneas","o":"","f":"libro","e":"leído","n":8.0,"m":"","c":""},{"k":"l","t":"Un mundo feliz","o":"Aldous Huxley","f":"libro","e":"leído","n":9.0,"m":"","c":""},{"k":"l","t":"El mundo de Sofía","o":"Jostein Gaarder","f":"libro","e":"leído","n":10.0,"m":"","c":""},{"k":"l","t":"El lobo estepario","o":"Hermann Hesse","f":"libro","e":"leído","n":8.0,"m":"","c":""},{"k":"l","t":"El hombre en búsqueda de sentido","o":"Viktor Frankl","f":"libro","e":"leído","n":8.0,"m":"","c":""},{"k":"l","t":"Los cuatro acuerdos","o":"Don Miguel Ruiz","f":"libro","e":"leído","n":7.0,"m":"","c":""},{"k":"l","t":"Metamorfosis","o":"Franz Kafka","f":"libro","e":"leído","n":8.5,"m":"","c":""},{"k":"l","t":"Carta al padre","o":"Franz Kafka","f":"libro","e":"leído","n":8.5,"m":"","c":""},{"k":"l","t":"La colonia penitenciaria","o":"Franz Kafka","f":"libro","e":"leído","n":8.5,"m":"","c":""},{"k":"l","t":"Un médico rural","o":"Franz Kafka","f":"libro","e":"leído","n":8.5,"m":"","c":""},{"k":"l","t":"Un artista del trapecio","o":"Franz Kafka","f":"libro","e":"leído","n":8.5,"m":"","c":""},{"k":"l","t":"Un artista del hambre","o":"Franz Kafka","f":"libro","e":"leído","n":8.5,"m":"","c":""},{"k":"l","t":"Josefina la cantora","o":"Franz Kafka","f":"libro","e":"leído","n":8.5,"m":"","c":""},{"k":"l","t":"Yo robot","o":"Isaac Asimov","f":"libro","e":"leído","n":9.0,"m":"","c":""},{"k":"l","t":"Crimen y castigo","o":"Fiódor Dostoievski","f":"libro","e":"leído","n":9.0,"m":"","c":""},{"k":"l","t":"Storytelling with data","o":"Cole Nussbaumer Knaflic","f":"libro","e":"leído","n":10.0,"m":"","c":""},{"k":"l","t":"El guerrero a la sombra del cerezo","o":"","f":"libro","e":"leído","n":10.0,"m":"","c":""},{"k":"l","t":"La sombra del viento","o":"Carlos Ruiz Zafón","f":"libro","e":"leído","n":10.0,"m":"","c":""},{"k":"l","t":"Crónicas de una muerte anunciada","o":"Gabriel García Márquez","f":"libro","e":"leído","n":9.0,"m":"","c":""},{"k":"l","t":"El extranjero","o":"Albert Camus","f":"libro","e":"leído","n":9.0,"m":"","c":""},{"k":"l","t":"Los hermanos Karamazov","o":"Fiódor Dostoievski","f":"libro","e":"leído","n":10.0,"m":"","c":""},{"k":"l","t":"El desierto de los tártaros","o":"Dino Buzzati","f":"libro","e":"en curso","n":0,"m":"","c":""},{"k":"l","t":"Estoicismo cotidiano","o":"Ryan Holiday","f":"libro","e":"abandonado","n":0,"m":"Incompleto; quizás lo retome","c":""},{"k":"l","t":"Así hablaba Zaratustra","o":"Friedrich Nietzsche","f":"libro","e":"abandonado","n":0,"m":"Incompleto; quizás lo retome","c":""},{"k":"l","t":"Mi sistema","o":"Aron Nimzowitsch","f":"libro","e":"abandonado","n":0,"m":"Incompleto; quizás lo retome","c":"¿Es el de ajedrez (Nimzowitsch)?"},{"k":"l","t":"El proceso","o":"Franz Kafka","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Fundación (trilogía)","o":"Isaac Asimov","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Cien años de soledad","o":"Gabriel García Márquez","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El alquimista","o":"Paulo Coelho","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Hábitos atómicos","o":"James Clear","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El monje que vendió su Ferrari","o":"Robin Sharma","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El país de las sombras largas","o":"Hans Ruesch","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El libro secreto de Juan","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El dios que adoran los hombres","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La tabla esmeralda","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"OVNI, gran alborada humana","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Un hombre llamado Ove","o":"Fredrik Backman","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"No te ahogues en un vaso de agua","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"48 leyes del poder","o":"Robert Greene","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Trilogía (Jon Fosse)","o":"Jon Fosse","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El juego del ángel","o":"Carlos Ruiz Zafón","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El prisionero del cielo","o":"Carlos Ruiz Zafón","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Vendes o vendes","o":"Grant Cardone","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El nombre del viento","o":"Patrick Rothfuss","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El mito de la normalidad","o":"Gabor Maté","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Secretos del cerebro","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El sueño de un hombre ridículo","o":"Fiódor Dostoievski","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El hombre del subsuelo","o":"Fiódor Dostoievski","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La verdad sobre el caso Harry Quebert","o":"Joël Dicker","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Tokio blues","o":"Haruki Murakami","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Kafka en la orilla","o":"Haruki Murakami","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Abel","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Metafísica de los tubos","o":"Amélie Nothomb","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El camino","o":"Miguel Delibes","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La carretera","o":"Cormac McCarthy","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La senda de los perdedores","o":"Charles Bukowski","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La conjura de los necios","o":"John Kennedy Toole","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Cometierra","o":"Dolores Reyes","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La trilogía oscura","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El resplandor","o":"Stephen King","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Yo contengo multitudes","o":"Ed Yong","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El túnel","o":"Ernesto Sabato","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"8 millones de dioses","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El asonadero","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"El médico","o":"Noah Gordon","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Las puertas de fuego","o":"Steven Pressfield","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Sinuhé el egipcio","o":"Mika Waltari","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Pensar rápido pensar despacio","o":"Daniel Kahneman","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La isla","o":"Aldous Huxley","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"La leyenda del oso Tori","o":"","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"No tengo boca pero tengo que gritar","o":"Harlan Ellison","f":"historieta","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Hyperion","o":"Dan Simmons","f":"libro","e":"pendiente","n":0,"m":"","c":""},{"k":"l","t":"Siega","o":"Neal Shusterman","f":"libro","e":"pendiente","n":0,"m":"","c":""}];
 const EST={p:['visto','incompleta','pendiente','abandonado','descartado'],l:['leído','en curso','pendiente','abandonado','descartado']};
 const MOT=['No me gustó','No lo entendí','Mal momento','Lo retomaré'];
 const KEY='biblioteca-v1', BACKUP_VERSION=1;let S,tab='d',lk='p',flt='todos',q='',ed=null,importPreview=null;
-function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed}}catch(e){console.warn('No se pudo leer la biblioteca local.',e)}return D.map((x,i)=>({...x,id:i+1}))}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed}}catch(e){console.warn('No se pudo leer la biblioteca local.',e)}return []}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));const stamp=document.querySelector('#storage-status');if(stamp)stamp.textContent='Guardado en este dispositivo.'}catch(e){const stamp=document.querySelector('#storage-status');if(stamp)stamp.textContent='No se pudo guardar. Exporta una copia de seguridad.';console.error(e)}}
-function backupPayload(items=S){return {app:'recomendador',backupVersion:BACKUP_VERSION,appVersion:'0.5.1',exportedAt:new Date().toISOString(),records:items}}
-function validateImport(value){const records=Array.isArray(value)?value:(value&&value.app==='recomendador'&&Array.isArray(value.records)?value.records:null);if(!records)throw new Error('Formato no reconocido. Se acepta una copia antigua (lista JSON) o una copia Recomendador v0.5.1.');if(!records.length)throw new Error('La copia no contiene registros.');const ids=new Set(),keys=new Set();for(let i=0;i<records.length;i++){const x=records[i];if(!x||typeof x!=='object'||!['p','l'].includes(x.k)||typeof x.t!=='string'||!x.t.trim())throw new Error(`Registro ${i+1}: falta un tipo válido o un título.`);if(x.n!=null&&(!Number.isFinite(Number(x.n))||Number(x.n)<0||Number(x.n)>10))throw new Error(`Registro ${i+1}: la nota debe estar entre 0 y 10.`);if(x.id!=null){if(ids.has(String(x.id)))throw new Error(`Hay IDs duplicados (${x.id}). No se importó nada.`);ids.add(String(x.id))}const key=x.k+'|'+x.t.trim().toLocaleLowerCase();if(keys.has(key))throw new Error(`Hay títulos duplicados: ${x.t}. No se importó nada.`);keys.add(key)}return records.map((x,i)=>({...x,id:x.id!=null&&Number.isInteger(Number(x.id))?Number(x.id):i+1}))}
+function backupPayload(items=S){return {app:'recomendador',backupVersion:BACKUP_VERSION,appVersion:'0.5.2',exportedAt:new Date().toISOString(),records:items}}
+function validateImport(value){const records=Array.isArray(value)?value:(value&&value.app==='recomendador'&&Array.isArray(value.records)?value.records:null);if(!records)throw new Error('Formato no reconocido. Se acepta una copia antigua (lista JSON) o una copia Recomendador v0.5.2.');if(!records.length)throw new Error('La copia no contiene registros.');const ids=new Set(),keys=new Set();for(let i=0;i<records.length;i++){const x=records[i];if(!x||typeof x!=='object'||!['p','l'].includes(x.k)||typeof x.t!=='string'||!x.t.trim())throw new Error(`Registro ${i+1}: falta un tipo válido o un título.`);if(x.n!=null&&(!Number.isFinite(Number(x.n))||Number(x.n)<0||Number(x.n)>10))throw new Error(`Registro ${i+1}: la nota debe estar entre 0 y 10.`);if(x.id!=null){if(ids.has(String(x.id)))throw new Error(`Hay IDs duplicados (${x.id}). No se importó nada.`);ids.add(String(x.id))}const key=x.k+'|'+x.t.trim().toLocaleLowerCase();if(keys.has(key))throw new Error(`Hay títulos duplicados: ${x.t}. No se importó nada.`);keys.add(key)}return records.map((x,i)=>({...x,id:x.id!=null&&Number.isInteger(Number(x.id))?Number(x.id):i+1}))}
 function exportBackup(){const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`recomendador-respaldo-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);$('#bk').value=JSON.stringify(backupPayload(),null,2);$('#bm').textContent=`Copia preparada: ${S.length} registros. También puedes guardar el archivo descargado.`}
 S=load();
 // Migración conservadora: una película antigua marcada «en curso» pasa a «incompleta».
 S.forEach(x=>{if(x.k==='p'&&x.e==='en curso')x.e='incompleta'});
-const TG={};`p|La tortuga roja|an co hu
-p|Big Fish & Begonia|an ja fa
-p|La vida de Chuck|ex hu
-p|Querido Zachary|do hu
-p|El hombre duplicado|th ps
-p|Déjame salir|th te
-p|Nightbitch|ps hu
-p|Demolición|hu
-p|Nightcrawler|th ps
-p|Zodiaco|th
-p|La caída del halcón negro|hi
-p|Pozos de ambición|hu hi
-p|Dunkerque|hi
-p|El ilusionista|an co hu
-p|Un don excepcional|hu
-p|Boyhood|hu co
-p|Un hombre llamado Ove|hu
-p|El espejo|co ex fi
-p|12 hombres sin piedad|hu th
-p|Entre besos y tiros|th
-p|Cuando Harry encontró a Sally|hu
-p|Hamnet|hu hi
-p|Incontrolable|hu
-p|Proyecto Hail Mary|cf
-p|Sueños de trenes|co hu hi
-p|Lo que le falta a esta estrella|an ja
-p|Aftersun|hu co
-p|El sabor de las cerezas|co ex fi
-p|The Drama|hu
-p|La habitación|hu th
-p|El siglo del yo|do ps
-p|Homebound|hu
-p|Elskling|hu
-p|El secreto de Adaline|hu fa
-p|Una pastelería en Tokio|co hu ja
-p|Looper|cf th
-p|Una historia sencilla|co hu
-p|Prisioneros|th
-p|Columbus|co hu
-p|Perfect Days|co hu ja
-p|Burning|th co ps
-p|El hilo fantasma|hu ps
-p|Las trillizas de Belleville|an
-p|Tekkonkinkreet|an ja
-p|Atrapado sin salida|hu ps
-p|Estamos todos bien|hu
-p|Ramayana: El nacimiento de una leyenda|hi fa
-p|Otherlife|cf
-p|Votoms|an ja cf
-p|Los sueños de Kurosawa|ja co fi
-l|El elemento|au ps
-l|Un mundo feliz|di cf fi
-l|El mundo de Sofía|fi
-l|El lobo estepario|ex ps fi
-l|El hombre en búsqueda de sentido|ex ps fi
-l|Los cuatro acuerdos|au es
-l|Yo robot|cf
-l|Crimen y castigo|ru ex ps
-l|Storytelling with data|ne
-l|El guerrero a la sombra del cerezo|ja hi
-l|La sombra del viento|th hi
-l|Crónicas de una muerte anunciada|rm
-l|El extranjero|ex fi
-l|Los hermanos Karamazov|ru fi ex
-l|El desierto de los tártaros|ex co
-l|Estoicismo cotidiano|fi au
-l|Así hablaba Zaratustra|fi
-l|Fundación (trilogía)|cf
-l|Cien años de soledad|rm
-l|El alquimista|es au
-l|Hábitos atómicos|au
-l|El monje que vendió su Ferrari|au es
-l|El país de las sombras largas|hi
-l|El libro secreto de Juan|es
-l|El dios que adoran los hombres|es
-l|La tabla esmeralda|es
-l|OVNI, gran alborada humana|es
-l|Un hombre llamado Ove|hu
-l|No te ahogues en un vaso de agua|au
-l|48 leyes del poder|ne au
-l|Trilogía (Jon Fosse)|co hu
-l|El juego del ángel|th hi
-l|El prisionero del cielo|th hi
-l|Vendes o vendes|ne au
-l|El nombre del viento|fa
-l|El mito de la normalidad|ps au
-l|Secretos del cerebro|ci ps
-l|El sueño de un hombre ridículo|ru ex fi
-l|El hombre del subsuelo|ru ex ps
-l|La verdad sobre el caso Harry Quebert|th
-l|Tokio blues|ja hu co
-l|Kafka en la orilla|ja fa ex
-l|Metafísica de los tubos|ja fi hu
-l|El camino|hu
-l|La carretera|di th
-l|La senda de los perdedores|hu
-l|La conjura de los necios|hu
-l|Cometierra|te hu
-l|El resplandor|te
-l|Yo contengo multitudes|ci
-l|El túnel|ex ps th
-l|El médico|hi
-l|Las puertas de fuego|hi
-l|Sinuhé el egipcio|hi
-l|Pensar rápido pensar despacio|ps ci
-l|La isla|fi
-l|No tengo boca pero tengo que gritar|cf di te
-l|Hyperion|cf
-l|Siega|cf di`.split('\n').forEach(l=>{const a=l.split('|');TG[a[0]+'|'+a[1]]=a[2]});
-S.forEach(x=>{if(x.g==null)x.g=TG[x.k+'|'+x.t]||(x.o==='Franz Kafka'?'ex':'')});
 const TN={fi:'filosofía',ex:'existencial',ps:'psicología',cf:'ciencia ficción',di:'distopía',ru:'literatura rusa',rm:'realismo mágico',th:'thriller',fa:'fantasía',co:'contemplativo',hu:'drama humano',an:'animación',do:'documental',au:'desarrollo personal',ne:'negocios y datos',ja:'Japón',te:'terror',hi:'histórica',es:'espiritualidad',ci:'divulgación científica'};
 const CAT=`l|c|La náusea|Jean-Paul Sartre|ex fi
 l|c|Pedro Páramo|Juan Rulfo|rm
@@ -254,113 +143,7 @@ document.addEventListener('input',e=>{
  else if(t.dataset.i){const i=t.dataset.i;ed[i]=i==='n'?(t.value.trim()===''?0:(Number(t.value.replace(',','.'))||0)):t.value;if(i==='e')sheet()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='same-date'){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2)}sheet()}});
-const RV={};`p|Big Fish & Begonia|Animación china: una joven viaja al mundo de los espíritus para salvar a un chico.
-p|La vida de Chuck|Tres actos que cuentan una vida al revés, desde Stephen King.
-p|Querido Zachary|Documental íntimo: un hombre filma recuerdos para el hijo de su amigo asesinado.
-p|Déjame salir|Terror social: un joven visita a la familia de su novia y algo no cuadra.
-p|Demolición|Un viudo desarma objetos y su vida para procesar el duelo.
-p|Zodiaco|La obsesión de periodistas y policías tras un asesino serial en los años 60.
-p|La caída del halcón negro|La batalla de Mogadiscio de 1993, vista desde la tropa.
-p|Pozos de ambición|La ambición de un petrolero a comienzos del siglo XX; Daniel Day-Lewis imponente.
-p|Un don excepcional|Un hombre cría a su sobrina, prodigio de las matemáticas.
-p|Boyhood|Rodada durante 12 años: ves crecer al protagonista en tiempo real.
-p|El espejo|Memoria e infancia en la obra más personal de Tarkovski.
-p|Entre besos y tiros|Comedia negra de detectives con diálogos filosos.
-p|Hamnet|El duelo de Shakespeare y su esposa tras la muerte de su hijo.
-p|Incontrolable|Historia real de un joven escocés con síndrome de Tourette.
-p|La habitación|Una madre y su hijo de cinco años viven cautivos en un cuarto.
-p|El siglo del yo|Documental sobre cómo Freud y Bernays moldearon el consumo y el deseo.
-p|Homebound|Dos amigos del norte de India persiguen la estabilidad como policías.
-p|El secreto de Adaline|Una mujer que dejó de envejecer a los 29 años.
-p|Una pastelería en Tokio|Una anciana enseña a un pastelero el arte de la pasta de judías dulce.
-p|Looper|Asesinos que eliminan a víctimas enviadas desde el futuro.
-p|Una historia sencilla|Un anciano cruza el país en un cortacésped para ver a su hermano.
-p|Prisioneros|Un padre toma la justicia en sus manos tras la desaparición de su hija.
-p|Burning|Un joven escritor, una chica y un misterioso rival; ambigüedad y tensión.
-p|El hilo fantasma|Un modisto obsesivo y su musa en el Londres de los años 50.
-p|Las trillizas de Belleville|Una abuela busca a su nieto ciclista; animación casi sin diálogos.
-p|Tekkonkinkreet|Dos huérfanos defienden su barrio en un anime visualmente único.
-p|Atrapado sin salida|Un hombre finge locura para eludir prisión y desafía a una enfermera tirana.
-p|Estamos todos bien|Un viudo recorre Italia para visitar a sus hijos adultos.
-p|Ramayana: El nacimiento de una leyenda|Superproducción india de 2026 sobre la epopeya del príncipe Rama.
-p|Votoms|Anime mecha: un soldado sin guerra atrapado en una conspiración.
-p|Los sueños de Kurosawa|Ocho episodios oníricos donde el director filma sus sueños.
-l|El proceso|Josef K. es arrestado sin conocer su delito; burocracia y culpa.
-l|Fundación (trilogía)|Un matemático predice la caída de un imperio galáctico y salva el conocimiento.
-l|Cien años de soledad|Siete generaciones de los Buendía en Macondo.
-l|El alquimista|Un pastor viaja tras su leyenda personal.
-l|Hábitos atómicos|Cambios pequeños y constantes para construir buenos hábitos.
-l|El monje que vendió su Ferrari|Fábula de desarrollo personal sobre reordenar la vida.
-l|Un hombre llamado Ove|Un viudo gruñón ve su rutina alterada por sus vecinos.
-l|48 leyes del poder|Manual de estrategia y dinámicas de poder.
-l|Trilogía (Jon Fosse)|Amor, duelo y tiempo en una prosa hipnótica y repetitiva.
-l|El juego del ángel|Un escritor investiga un misterio en la Barcelona de Zafón.
-l|El prisionero del cielo|Cierre del ciclo del Cementerio de los Libros Olvidados.
-l|El nombre del viento|Un posadero cuenta cómo llegó a ser mago y músico legendario.
-l|El mito de la normalidad|Gabor Maté conecta trauma, enfermedad y sociedad moderna.
-l|El sueño de un hombre ridículo|Relato corto de Dostoievski sobre un sueño que lo transforma.
-l|El hombre del subsuelo|Monólogo de un burócrata resentido; precursor del existencialismo.
-l|La verdad sobre el caso Harry Quebert|Un escritor investiga un crimen que involucra a su mentor.
-l|Tokio blues|Nostalgia y duelo juvenil en el Tokio de los sesenta.
-l|Kafka en la orilla|Un adolescente fugitivo y un anciano que habla con gatos.
-l|Metafísica de los tubos|Una niña nacida en Japón narra su infancia con humor y asombro.
-l|El camino|Un niño recuerda su pueblo la noche antes de partir a estudiar.
-l|La carretera|Padre e hijo caminan por un mundo postapocalíptico.
-l|La senda de los perdedores|Relatos crudos y humor negro de Bukowski.
-l|La conjura de los necios|Un excéntrico recorre Nueva Orleans; comedia cáustica.
-l|Cometierra|Una joven vidente cuenta crímenes en el conurbano bonaerense.
-l|El resplandor|Una familia en un hotel aislado y una locura creciente.
-l|Yo contengo multitudes|Los microbios que habitan nuestro cuerpo y su papel en la vida.
-l|El túnel|Un pintor obsesivo narra su relación enfermiza con una mujer.
-l|El médico|Un joven inglés medieval se hace médico viajando por el mundo.
-l|Las puertas de fuego|Las Termópilas contadas por un superviviente.
-l|Sinuhé el egipcio|Un médico del faraón recorre el Egipto antiguo.
-l|Pensar rápido pensar despacio|Los dos sistemas del pensamiento y sus sesgos.
-l|La isla|La utopía de Huxley en la isla de Pala.
-l|No tengo boca pero tengo que gritar|Una IA tortura a los últimos humanos.
-l|Hyperion|Siete peregrinos cuentan su historia camino a un monstruo temible.
-l|Siega|Una sociedad perfecta donde unos pocos deciden quién muere.
-l|El país de las sombras largas|Un cazador inuit enfrenta la ley de los blancos en el Ártico.
-l|La náusea|Roquentin descubre la pura existencia; novela existencialista esencial.
-l|Pedro Páramo|Un hijo busca a su padre en Comala, un pueblo de muertos.
-l|1984|Vigilancia total y manipulación del lenguaje.
-l|Fahrenheit 451|Un bombero que quema libros empieza a dudar.
-l|Ficciones|Cuentos de Borges sobre laberintos, bibliotecas y realidades que se bifurcan.
-l|La muerte de Iván Ilich|Un juez enfrenta su enfermedad y una vida vacía.
-l|Siddhartha|Un joven indio busca la iluminación a través de la experiencia.
-l|Demian|Novela de formación sobre el despertar interior.
-l|Meditaciones|Reflexiones del emperador estoico sobre disciplina y aceptación.
-l|Ensayo sobre la ceguera|Una epidemia de ceguera revela lo mejor y lo peor de las personas.
-l|Solaris|Un océano pensante pone a prueba los límites del conocimiento.
-l|El idiota|Un príncipe bondadoso choca con la sociedad rusa del siglo XIX.
-l|Kokoro|Un secreto y una amistad exploran la soledad en el Japón Meiji.
-l|Cosmos|Sagan recorre la historia de la ciencia y nuestro lugar en el universo.
-l|Stoner|La vida aparentemente común de un profesor, contada con serena belleza.
-l|Pequeñas cosas como estas|Un carbonero irlandés enfrenta su conciencia ante un convento en 1985.
-l|Klara y el sol|Una androide observa a los humanos y aprende qué es el afecto.
-l|Los restos del día|Un mayordomo repasa su vida de lealtad y emociones reprimidas.
-l|La hora de la estrella|Una joven pobre de Río, narrada con introspección desgarradora.
-l|Sostiene Pereira|Un periodista tímido se enfrenta al fascismo en el Portugal de 1938.
-l|El hombre que confundió a su mujer con un sombrero|Casos de neurología contados con humanidad y asombro.
-p|Stalker|Un guía lleva a dos hombres a la Zona que concede deseos.
-p|Vivir (Ikiru)|Un burócrata con cáncer busca sentido en sus últimos meses.
-p|Cuentos de Tokio|Un matrimonio mayor visita a sus hijos ocupados; Ozu sobre el paso del tiempo.
-p|El séptimo sello|Un caballero juega ajedrez con la Muerte en plena peste.
-p|Fresas salvajes|Un anciano profesor revisa su vida durante un viaje en auto.
-p|Blade Runner|Un cazador de replicantes cuestiona qué es ser humano.
-p|2001: Odisea del espacio|Del origen de la inteligencia a una IA que se rebela.
-p|Taxi Driver|Un taxista insomne se hunde en la soledad y la violencia.
-p|Ladrón de bicicletas|Un padre desempleado busca su bicicleta robada en la Roma de posguerra.
-p|La naranja mecánica|Violencia y libre albedrío en una distopía juvenil.
-p|Rashomon|Cuatro versiones contradictorias de un mismo crimen.
-p|Paterson|Una semana en la vida de un conductor de bus que escribe poemas.
-p|Un asunto de familia|Una familia pobre vive de pequeños hurtos y acoge a una niña.
-p|After Life|Las almas eligen un solo recuerdo para llevarse a la eternidad.
-p|El niño y la garza|Miyazaki revisita el duelo y la infancia en un mundo fantástico.
-p|Anomalisa|Stop motion sobre la soledad y la rutina de un hombre.
-p|Perdidos en Tokio|Dos desconocidos conectan en Tokio por insomnio y desarraigo.
-p|Dersu Uzala|Un explorador ruso traba amistad con un cazador siberiano.
-p|Man on Wire|Documental sobre el funambulista que cruzó las Torres Gemelas.`.split('\n').forEach(l=>{const a=l.split('|');RV[a[0]+'|'+a[1]]=a.slice(2).join('|')});
+const RV={};;
 S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||''});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fd=d=>new Date(d+'T00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
@@ -371,7 +154,7 @@ const mxp=()=>Math.max(0,...S.map(x=>x.p||0));
 const main=x=>x.i!=null?x.t:x.k==='p'?(x.o||x.t):(x.ot||x.t);
 const line2=x=>x.i!=null?x.o:[x.k==='p'?(x.o&&x.o!==x.t?x.t:''):(x.ot?x.t:''),x.k==='l'?x.o:''].filter(Boolean).join(' · ');
 const gen=x=>(x.g||'').split(' ').filter(Boolean).map(t=>TN[t]).join(' · ');
-const rev=x=>RV[x.k+'|'+x.t]||'';
+const rev=x=>'';
 const ico=x=>x.k==='p'?'🎬 ':'📖 ';
 const ni=i=>{const a=CAT[i].split('|'),k=a[0];return{id:Math.max(0,...S.map(x=>x.id))+1,k,t:a[2],o:k==='l'?a[3]:'',ot:'',f:k==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:a[4],p:0}};
 function stamp(x){const t=today();if(x.e==='en curso')x.d1=x.d1||t;else x.d2=x.d2||t}
@@ -480,31 +263,7 @@ p|j|El secreto de sus ojos|Juan José Campanella|th hu
 p|j|Machuca|Andrés Wood|hu hi
 p|j|No|Pablo Larraín|hi hu
 p|j|Roma|Alfonso Cuarón|co hu hi`.split('\n'));
-`l|La peste|Una ciudad cerrada por una epidemia; Camus sobre solidaridad y absurdo.
-l|Rayuela|Novela-juego que admite varios órdenes de lectura, entre París y Buenos Aires.
-l|Los detectives salvajes|Dos poetas buscan a una escritora desaparecida; Bolaño en su mejor versión.
-l|Matadero Cinco|Un soldado “desprendido del tiempo” recuerda el bombardeo de Dresde.
-l|El gran Gatsby|Riqueza, deseo y decepción en los años veinte.
-l|El guardián entre el centeno|Un adolescente deambula por Nueva York tras ser expulsado del colegio.
-l|Meridiano de sangre|Western brutal y filosófico sobre cazadores de cabelleras.
-l|Rebelión en la granja|Fábula satírica sobre el poder y su corrupción.
-l|Bonsái|Breve novela chilena sobre amores, literatura y memoria.
-l|Austerlitz|Un hombre reconstruye su pasado entre arquitectura, trenes y memoria europea.
-l|La tregua|Diario de un oficinista viudo que se enamora a punto de jubilarse.
-l|La vegetariana|Una mujer deja de comer carne y su familia reacciona con violencia.
-l|Nocturno de Chile|Un sacerdote y crítico repasa su vida durante una noche de fiebre.
-p|Cinema Paradiso|Un cineasta recuerda al proyeccionista que le enseñó a amar el cine.
-p|La vida de los otros|Un agente de la Stasi vigila a un dramaturgo y cambia por dentro.
-p|Pather Panchali|Infancia en una aldea bengalí; inicio de la trilogía de Apu.
-p|El padrino|Una familia mafiosa y la transformación de Michael Corleone.
-p|Psicosis|Un robo, un motel aislado y un anfitrión inquietante.
-p|Ida|Una novicia descubre su pasado judío en la Polonia de los sesenta.
-p|Leviatán|Un hombre enfrenta la corrupción del alcalde en un pueblo ruso.
-p|Una separación|Un divorcio en Teherán se vuelve un dilema moral con varias verdades.
-p|El secreto de sus ojos|Un funcionario judicial revive un caso sin resolver y un amor callado.
-p|Machuca|Dos niños de mundos distintos en el Santiago de 1973.
-p|No|La campaña publicitaria que ayudó a vencer a Pinochet en 1988.
-p|Roma|Un año en la vida de una empleada doméstica en Ciudad de México.`.split('\n').forEach(l=>{const a=l.split('|');RV[a[0]+'|'+a[1]]=a.slice(2).join('|')});
+
 const lab=(k,s)=>({visto:'Vistas',leído:'Leídos',abandonado:k==='p'?'Abandonadas':'Abandonados',pendiente:k==='p'?'Por ver':'Por leer',incompleta:'Incompletas',descartado:k==='p'?'Descartadas':'Descartados'})[s]||s;
 function ntSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>¿Cómo vas con él? Esta nota es provisional y ya ayuda a afinar tus sugerencias.</p><div class='nb'>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-ntv='${n}' data-id='${id}'>${n}</button>`).join('')}</div><div class='ac'><button class='g' id='cx'>Cancelar</button>${x.nt?`<button class='g' data-ntv='0' data-id='${id}'>Quitar</button>`:''}</div></div>`;$('#sh').hidden=false}
 function prof(){const w={},now=Date.now();
