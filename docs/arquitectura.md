@@ -1,46 +1,30 @@
-# Arquitectura — decisiones iniciales
+# Arquitectura objetivo
 
-## Objetivo
-Mantener un núcleo independiente del tipo de contenido. Añadir música, series o anime debe requerir principalmente registrar un nuevo tipo de medio, sus atributos específicos y su adaptador de catálogo, no reescribir biblioteca, cola o recomendador.
+## Enfoque
+Monolito modular al inicio, con límites claros entre núcleo, dominios, adaptadores externos e infraestructura. Evitar microservicios prematuros.
 
-## Capas propuestas
-1. Presentación: pantallas y componentes de interfaz. No contiene reglas de negocio ni acceso directo al almacenamiento.
-2. Aplicación: casos de uso como agregar obra, cambiar estado, puntuar, ordenar cola y solicitar recomendaciones.
-3. Dominio: entidades y reglas compartidas: obra, tipo de medio, interacción, lista/cola, perfil y recomendación.
-4. Repositorios: contratos para guardar y consultar obras, interacciones y preferencias.
-5. Adaptadores de catálogo: conectores externos como TMDB u Open Library. Cada adaptador transforma datos externos al modelo interno.
-6. Persistencia: IndexedDB en la primera etapa. Una implementación futura podrá usar API + PostgreSQL sin cambiar las reglas del dominio.
+## Capas
+1. Core: entidades comunes, perfiles, biblioteca, interacciones, estados, cola, preferencias y contratos de recomendación.
+2. Domains: módulos independientes por dominio; validan atributos específicos y aportan características al recomendador.
+3. Recommendation: generación de candidatos, puntuación, diversificación, exclusiones y explicación.
+4. Integrations: adaptadores de proveedores externos (TMDB, Open Library, AniList, MusicBrainz, etc.). Ningún proveedor define el modelo interno.
+5. Infrastructure: persistencia, importación/exportación, autenticación futura y sincronización futura.
+6. UI: presentación desacoplada de las reglas de negocio.
 
-## Modelo extensible por composición
-No se debe crear un módulo independiente para cada categoría. El núcleo utiliza una entidad común de obra con:
-- identificador interno estable;
-- tipo de medio (media_type);
-- título y títulos alternativos;
-- metadatos comunes;
-- atributos específicos del medio en una estructura complementaria validada;
-- identificadores externos por proveedor.
+## Modelo extensible
+Work representa la obra de catálogo con domain obligatorio y work_type específico. WorkMetadata contiene atributos comunes y domain_data validado por el módulo. UserWork representa la relación usuario-obra (estado, puntuación, notas, fechas y progreso). Interaction registra eventos fechados. PreferenceProfile almacena preferencias globales, por dominio y contextuales. ProviderMapping conserva IDs externos sin usarlos como identidad primaria.
 
-Los atributos específicos no deben forzarse en campos comunes. Por ejemplo, duración de una película, duración de una canción, número de páginas y temporadas son atributos distintos.
+## Taxonomía
+Separar domain, work_type, format/subtype, genre, themes y attributes. Anime es un dominio de primera clase: una obra anime tiene domain=anime, aunque work_type sea film o series.
 
-## Clasificación frente a tipo de medio
-Mantener separados:
-- Tipo de medio: libro, película, serie, álbum, canción, podcast, videojuego.
-- Formato o presentación: largometraje, documental, novela, ensayo, anime, manga, novela gráfica, etc.
-- Géneros y temas: drama, ciencia ficción, existencialismo, historia, jazz, etc.
+## Recomendación
+Pipeline: elegibilidad/exclusiones → candidatos dentro del dominio y, cuando corresponda, entre dominios → señales explícitas e implícitas → puntuación → diversificación → explicación. Preferencias cruzadas solo se ponderan cuando hay evidencia individual.
 
-Así, anime puede describir una forma de animación o categoría editorial sin obligar a duplicar películas o series en un dominio separado. Si la experiencia de usuario necesita una pestaña Anime, se puede ofrecer como vista o filtro transversal.
+## Persistencia y evolución
+- MVP local: IndexedDB detrás de una interfaz de repositorio.
+- Exportación JSON versionada y migraciones idempotentes.
+- Backend y base de datos multiusuario (p.ej. PostgreSQL) cuando se requiera sincronización/autenticación.
+- Cada registro personal asociado a user_id desde el modelo lógico, aunque el MVP local tenga un único perfil.
 
-## Recomendador
-El recomendador recibe señales normalizadas de interacción y características de la obra. Debe poder operar dentro de un dominio, entre dominios cuando existan señales suficientes, con un perfil global y con perfiles específicos por dominio.
-
-Las preferencias entre dominios son hipótesis con pesos ajustables, no equivalencias automáticas. Una afinidad por filosofía en libros no implica necesariamente afinidad por cualquier película filosófica.
-
-## Persistencia y migraciones
-- IndexedDB será la persistencia local inicial.
-- Definir versión del esquema y migraciones explícitas.
-- Exportar e importar datos en un formato documentado.
-- No guardar secretos de API en el cliente si el proveedor exige credenciales privadas.
-- La futura sincronización multiusuario requerirá backend, autenticación y aislamiento de datos por usuario.
-
-## Decisión
-Se adopta una arquitectura modular y extensible, pero sin microservicios ni backend prematuro. Primero se valida la experiencia personal y el modelo de dominio.
+## Seguridad
+No almacenar secretos de APIs en el cliente. Las claves privadas requieren backend/proxy. No incluir exportaciones personales en repositorios públicos.
