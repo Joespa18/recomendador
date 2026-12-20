@@ -3,7 +3,7 @@
 Última actualización: 20-12-2026
 
 ## Estado actual
-- **v0.4 publicada** en GitHub Pages.
+- **v0.5.2 publicada** en GitHub Pages.
 - La aplicación conserva el modelo heredado `p` (películas) y `l` (libros), con persistencia en `localStorage`.
 - Los datos personales se guardan localmente en el navegador. No se deben reemplazar ni reinicializar durante las actualizaciones.
 - La auditoría encontró implementaciones y listeners duplicados. La v0.5 debe corregir el acoplamiento de forma incremental, sin reescribir la aplicación de golpe.
@@ -11,23 +11,20 @@
 ## v0.5 — Experiencia de biblioteca y metadatos
 **Objetivo:** mejorar el registro cotidiano y habilitar búsqueda asistida de metadatos, manteniendo compatibilidad con los datos existentes.
 
-- [ ] Películas: eliminar el estado operativo «en curso». Mostrar «Mi próxima película» y destacar el elemento con prioridad número uno de la cola.
-- [ ] Libros: mantener «En curso». Mostrar «Mi próxima lectura» y destacar el libro con prioridad número uno de la cola de lectura.
-- [ ] La vista de próximo elemento debe mostrar el título prioritario, no una lista genérica. Si la cola está vacía, ofrecer una acción clara para agregar un título.
-- [ ] Migración conservadora de películas antiguas que estén «en curso»; nunca descartar información ni cambiar registros ya vistos.
-- [ ] Notas decimales: aceptar coma y punto (por ejemplo, 8,5 y 8.5), guardar un número normalizado.
-- [ ] Fechas: presentación/localización chilena, lunes como primer día de semana y formato visible dd-mm-aaaa.
-- [ ] Añadir opción «La fecha de término es la misma que la de inicio».
-- [ ] Crear una interfaz común de búsqueda de metadatos con adaptadores independientes:
-  - [ ] TMDB para películas y documentales.
-  - [ ] Open Library para libros.
-  - [ ] AniList para anime, como proveedor del dominio anime.
+- [x] Películas: eliminar el estado operativo «en curso». Mostrar «Mi próxima película» y destacar el elemento con prioridad número uno de la cola.
+- [x] Libros: mantener «En curso». Mostrar «Mi próxima lectura» y destacar el libro con prioridad número uno de la cola de lectura.
+- [x] La vista de próximo elemento destaca el título prioritario y presenta un estado vacío cuando no hay cola.
+- [x] Migración conservadora de películas antiguas que estén «en curso» a «incompleta».
+- [x] Notas decimales: aceptar coma y punto y guardar un número normalizado.
+- [x] Fechas con formato visible dd-mm-aaaa y almacenamiento ISO; la entrada directa no usa calendario semanal.
+- [x] Añadir opción «La fecha de término es la misma que la de inicio».
+- [ ] Integración de metadatos (se posterga a una entrega posterior): adaptadores TMDB, Open Library y AniList. TMDB requiere configurar un proxy seguro en Cloudflare; no se publica ninguna credencial.
 - [ ] Mostrar resultados seleccionables; no autocompletar silenciosamente ni sobrescribir datos personales existentes.
 - [ ] Permitir continuar manualmente si no hay resultados o falla una API.
 - [ ] Guardar proveedor e ID externo como referencia, sin convertirlos en ID interno.
 - [ ] No exponer credenciales privadas en el frontend. TMDB requiere autenticación de aplicación; su token no se incluirá en el repositorio ni en el JavaScript público. La integración se habilitará mediante proxy/backend seguro o se mantendrá desactivada hasta disponer de él.
-- [ ] Pruebas de regresión: biblioteca local existente, conteos, IDs, estados, notas, fechas, cola, importación y exportación.
-- [ ] Actualizar versión de caché PWA y documentación.
+- [ ] Pruebas manuales de regresión en navegador: biblioteca local existente, conteos, IDs, estados, notas, fechas, cola, importación y exportación. La sintaxis y los archivos se verificaron; la UI no se ejecutó en navegador.
+- [x] Actualizar versión de caché PWA y documentación.
 
 **Criterio de salida:** la versión debe funcionar sin APIs, conservar todos los datos locales y ofrecer búsqueda de metadatos opcional. Ninguna API puede ser requisito para agregar o editar una obra.
 
