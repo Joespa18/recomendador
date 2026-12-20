@@ -23,11 +23,11 @@ La v0.4 está publicada en GitHub Pages. Usa una aplicación estática, JavaScri
 - Los datos antiguos se migran de forma conservadora y auditable.
 
 ### Formulario y fechas
-- La nota admite coma o punto decimal y se normaliza a número.
-- Fechas visibles en formato chileno `dd-mm-aaaa`; la representación interna debe ser ISO `aaaa-mm-dd`.
-- Semana iniciada en lunes.
-- Casilla para copiar la fecha de inicio como fecha de término; si se desmarca, las fechas vuelven a ser independientes.
-- Validación de fechas y notas sin perder valores ya guardados.
+- La nota admite coma o punto decimal y se normaliza a número. **Implementado:** el campo acepta ambos separadores y valida el rango de 0 a 10.
+- Fechas visibles en formato chileno `dd-mm-aaaa`; la representación interna debe ser ISO `aaaa-mm-dd`. **Implementado:** entrada de texto con validación estricta y conversión a ISO.
+- Semana iniciada en lunes. El formulario usa entrada directa de fecha, por lo que no depende del calendario nativo del navegador.
+- Casilla para copiar la fecha de inicio como fecha de término; si se desmarca, las fechas vuelven a ser independientes. **Implementado.**
+- Validación de fechas y notas sin perder valores ya guardados. **Implementado en código; pendiente prueba manual en navegador y móvil.**
 
 ### Búsqueda de metadatos
 Los proveedores se implementan detrás de un contrato común para que la UI no dependa de un proveedor concreto:
