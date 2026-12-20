@@ -143,7 +143,7 @@ document.addEventListener('input',e=>{
  else if(t.dataset.i){const i=t.dataset.i;ed[i]=i==='n'?t.value:t.value;if(i==='e')sheet()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='same-date'){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2)}sheet()}});
-const RV={};;
+;
 S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||''});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fd=d=>new Date(d+'T00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
