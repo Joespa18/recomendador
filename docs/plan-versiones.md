@@ -10,10 +10,13 @@ La v0.4 está publicada en GitHub Pages. Usa una aplicación estática, JavaScri
 
 ## v0.5 — Mejoras de uso y metadatos
 
-### Estados y colas
+### Estados y próximo elemento
 - Películas: estados relevantes `pendiente`, `visto`, `incompleta`, `abandonado` y `descartado`. No se usa «en curso» como estado de película.
-- La cola de películas se presenta como «Mi próxima película»; seleccionar una película de la cola la marca como vista (con opción de corregir/editar), no como una actividad que queda abierta.
-- Libros mantienen `pendiente`, `en curso`, `leído`, `abandonado` y `descartado`, además de la cola de lectura.
+- La sección de películas se titula **«Mi próxima película»** y muestra el título que ocupa el puesto número uno en la cola de películas.
+- Libros mantienen `pendiente`, `en curso`, `leído`, `abandonado` y `descartado`, además de su cola.
+- La sección de libros se titula **«Mi próxima lectura»** y muestra el libro con prioridad número uno de la cola de lectura.
+- No confundir el siguiente elemento con la cola completa. La prioridad 1 determina qué título se destaca; la gestión/reordenamiento de la cola puede permanecer disponible en su sección correspondiente.
+- Si no hay elemento en prioridad 1, mostrar un estado vacío útil y una acción para agregar uno.
 - Los datos antiguos se migran de forma conservadora y auditable.
 
 ### Formulario y fechas
@@ -37,33 +40,47 @@ La búsqueda muestra coincidencias y el usuario elige cuál aplicar. Se deben pr
 3. La nota `8,5` y `8.5` se guardan como el mismo valor numérico.
 4. Películas no aparecen como «viendo ahora» ni se quedan en estado «en curso».
 5. Libros pueden permanecer «en curso».
-6. La búsqueda de metadatos es opcional y nunca bloquea el guardado manual.
-7. Una API caída, lenta o sin coincidencias no rompe el formulario.
-8. La app funciona sin claves privadas en el navegador.
-9. La versión PWA actualiza sus recursos sin dejar una caché antigua activa.
+6. «Mi próxima película» y «Mi próxima lectura» muestran el elemento de prioridad 1, no una lista genérica.
+7. La búsqueda de metadatos es opcional y nunca bloquea el guardado manual.
+8. Una API caída, lenta o sin coincidencias no rompe el formulario.
+9. La app funciona sin claves privadas en el navegador.
+10. La versión PWA actualiza sus recursos sin dejar una caché antigua activa.
 
-## v0.6 — Modularización y persistencia
+## v0.6 — Modularización, persistencia y preparación multiusuario
 
 Separar el código en módulos pequeños con responsabilidades claras: core, dominios, integraciones, recomendación, infraestructura y UI. Introducir un repositorio de persistencia y migrar de `localStorage` a IndexedDB con migración idempotente. El formato JSON versionado seguirá siendo el mecanismo de respaldo e intercambio.
 
-## v0.7 — Dominios de primera clase
+Aunque inicialmente la aplicación siga siendo de un solo usuario y local, las entidades personales deben quedar asociadas a un `user_id` lógico. La biblioteca, puntuaciones, cola, historial y preferencias pertenecen a un usuario, no a la obra del catálogo. Así evitamos una migración estructural difícil cuando se habiliten sesiones.
+
+## v0.7 — Dominios de primera clase y onboarding
 
 Evolucionar del modelo heredado `p/l` a una taxonomía donde `domain`, `work_type`, `format`, géneros, temas y atributos sean dimensiones distintas. Anime será un dominio independiente, aunque pueda incluir películas y series. No reclasificar registros ambiguos sin confirmación.
 
+Diseñar el onboarding para que un nuevo usuario pueda comenzar sin recibir la biblioteca personal del creador ni registros precargados como si fueran suyos. El catálogo de obras puede ser compartido; la biblioteca y las preferencias siempre son privadas por usuario.
+
+El onboarding debe ofrecer dos caminos complementarios, no excluyentes:
+1. **Preguntas breves de preferencias:** géneros, temas, estilos, idiomas, países, duración/formato y disposición a explorar. Las preguntas deben ser opcionales y no demasiado largas.
+2. **Semillas basadas en consumo real:** agregar algunas de sus últimas películas/libros/series/anime, indicar cuáles le gustaron y, si quiere, puntuarlas. No es obligatorio recordar exactamente las tres últimas; sugerir un pequeño conjunto inicial y permitir agregar más o menos.
+
+Con estas respuestas se construye un perfil inicial provisional. El sistema debe mostrar que es una primera aproximación, permitir corregirlo y aprender de las interacciones posteriores. No asumir que una obra consumida necesariamente gustó ni que una sola preferencia define todo el perfil.
+
 ## v0.8 — Recomendaciones
 
-Separar candidatos, señales, scoring, diversificación y explicación. Mantener perfiles globales y por dominio; no transferir automáticamente preferencias entre dominios sin evidencia. Distinguir «no me interesa», «no me gustó» y «no lo he consumido».
+Separar candidatos, señales, scoring, diversificación y explicación. Mantener perfiles globales y por dominio; no transferir automáticamente preferencias entre dominios sin evidencia. Distinguir «no me interesa», «no me gustó» y «no lo he consumido». Combinar respuestas declaradas, obras consumidas y feedback posterior, dando más peso a señales explícitas y recientes cuando corresponda.
 
 ## v0.9 — Nuevos dominios
 
 Evaluar música, videojuegos y podcasts. Cada nuevo dominio debe implementar contratos comunes y sus validadores/atributos propios. Añadir caché, trazabilidad de metadatos y resolución de duplicados.
 
-## v1.0 — Sincronización
+## v1.0 — Sesiones y sincronización
 
-Solo cuando exista una necesidad real de usar varios dispositivos o perfiles, añadir backend, autenticación, PostgreSQL y sincronización. No anticipar microservicios ni complejidad operativa en una aplicación personal local.
+Cuando el producto esté preparado para otros usuarios, añadir backend, autenticación, almacenamiento por usuario y sincronización. Cada cuenta debe iniciar con su propio espacio vacío (sin la biblioteca personal del creador), completar o saltar onboarding y construir su propio perfil. El catálogo de metadatos puede ser compartido y reutilizable, pero nunca las valoraciones, notas, colas, historiales o perfiles personales.
+
+No anticipar microservicios ni complejidad operativa en una aplicación personal local.
 
 ## Decisiones de seguridad y operación
 - No subir bibliotecas personales, respaldos JSON ni tokens al repositorio público.
 - No poner secretos de APIs en JavaScript, HTML, configuración pública ni commits.
 - Las APIs son opcionales y sus datos deben mostrar proveedor/procedencia.
+- Los datos personales y perfiles de preferencias deben estar aislados por usuario.
 - Antes de cada release: respaldo, pruebas de migración, revisión de consola, validación móvil/escritorio y actualización de caché PWA.
