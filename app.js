@@ -250,8 +250,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='q'){q=t.value;list()}
- else if(t.dataset.i){const i=t.dataset.i;ed[i]=i==='n'?(parseFloat(t.value)||0):t.value;if(i==='e')sheet()}
+ else if(t.dataset.date){const key=t.dataset.date;const iso=clToISO(t.value);ed['_'+key+'Draft']=t.value;if(iso){ed[key]=iso;if(ed.sameDate&&key==='d1')ed.d2=iso}}
+ else if(t.dataset.i){const i=t.dataset.i;ed[i]=i==='n'?(t.value.trim()===''?0:(Number(t.value.replace(',','.'))||0)):t.value;if(i==='e')sheet()}
 });
+document.addEventListener('change',e=>{if(e.target.id==='same-date'){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2)}sheet()}});
 const RV={};`p|Big Fish & Begonia|Animación china: una joven viaja al mundo de los espíritus para salvar a un chico.
 p|La vida de Chuck|Tres actos que cuentan una vida al revés, desde Stephen King.
 p|Querido Zachary|Documental íntimo: un hombre filma recuerdos para el hijo de su amigo asesinado.
@@ -362,6 +364,9 @@ p|Man on Wire|Documental sobre el funambulista que cruzó las Torres Gemelas.`.s
 S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||''});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fd=d=>new Date(d+'T00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
+const isoToCL=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.slice(8,10)+'-'+v.slice(5,7)+'-'+v.slice(0,4):(v||'');
+const clToISO=v=>{const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec((v||'').trim());if(!m)return null;const d=new Date(+m[3],+m[2]-1,+m[1]);return d.getFullYear()===+m[3]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[1]?m[3]+'-'+m[2]+'-'+m[1]:null};
+const dateValid=v=>!v||/^\d{4}-\d{2}-\d{2}$/.test(v)&&!!clToISO(isoToCL(v));
 const mxp=()=>Math.max(0,...S.map(x=>x.p||0));
 const main=x=>x.i!=null?x.t:x.k==='p'?(x.o||x.t):(x.ot||x.t);
 const line2=x=>x.i!=null?x.o:[x.k==='p'?(x.o&&x.o!==x.t?x.t:''):(x.ot?x.t:''),x.k==='l'?x.o:''].filter(Boolean).join(' · ');
@@ -387,9 +392,9 @@ function sheet(){
  <label>Géneros y temas (toca para marcar)</label><div class='chips wr'>${G}</div>
  <label>Estado<select data-i='e'>${E.map(s=>`<option${s===x.e?' selected':''}>${s}</option>`).join('')}</select></label>
  <label>Nota</label><div class='nb'>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n='${n}' class='${Math.floor(x.n)===n?'on':''}'>${n}</button>`).join('')}</div>
- <label>Nota exacta (por ejemplo 8,5)<input data-i='n' type='number' step='0.5' min='1' max='10' value='${x.n||''}'></label>
+ <label>Nota exacta (por ejemplo 8,5)<input data-i='n' type='text' inputmode='decimal' placeholder='8,5' value='${x.n||''}'></label>
  ${x.e==='abandonado'||x.e==='incompleta'?`<label>Motivo<input data-i='m' list='ml' value='${esc(x.m)}'><datalist id='ml'>${MOT.map(s=>`<option value='${s}'>`).join('')}</datalist></label>`:''}
- <label>Inicio<input type='date' data-i='d1' value='${x.d1||''}'></label><label>Fin<input type='date' data-i='d2' value='${x.d2||''}'></label>
+ <label>Inicio (dd-mm-aaaa)<input type='text' inputmode='numeric' placeholder='dd-mm-aaaa' data-date='d1' value='${esc(x._d1Draft??isoToCL(x.d1||''))}'></label><label><input id='same-date' type='checkbox' ${x.sameDate?'checked':''} style='width:auto'> La fecha de término es la misma que la de inicio</label><label>Fin (dd-mm-aaaa)<input type='text' inputmode='numeric' placeholder='dd-mm-aaaa' data-date='d2' value='${esc(x._d2Draft??isoToCL(x.d2||''))}' ${x.sameDate?'disabled':''}></label>
  <label>Por confirmar (borra el texto cuando lo verifiques)<input data-i='c' value='${esc(x.c)}'></label>
  ${x.e==='pendiente'?`<button class='chip' id='qq'>${x.p>0?'Quitar de mi cola':'Agregar a mi cola'}</button>`:''}
  <div class='ac'><button id='sv'>Guardar</button><button id='cx' class='g'>Cancelar</button>${x.id?'<button id="dl" class="g">Eliminar</button>':''}</div></div>`;
@@ -446,7 +451,7 @@ document.addEventListener('click',e=>{
  else if(d.tg){const a=(ed.g||'').split(' ').filter(Boolean),i=a.indexOf(d.tg);if(i<0)a.push(d.tg);else a.splice(i,1);ed.g=a.join(' ');sheet()}
  else if(d.lk){lk=d.lk;flt='todos';q='';render()}
  else if(t.id==='qq'){ed.p=ed.p>0?0:mxp()+1;sheet()}
- else if(t.id==='sv'){const o=S.find(v=>v.id===ed.id);if(ed.t.trim()&&(!o||o.e!==ed.e))stamp(ed);h=0}
+ else if(t.id==='sv'){const nRaw=String(ed.n??'').trim().replace(',','.');const n=nRaw===''?0:Number(nRaw);if(!ed.t.trim()){t.textContent='Falta el título';h=1}else if(!Number.isFinite(n)||n<0||n>10){t.textContent='La nota debe estar entre 0 y 10';h=1}else{let bad=false;for(const key of ['d1','d2']){const draft=ed['_'+key+'Draft'];if(draft!==undefined){const parsed=clToISO(draft);if(draft.trim()&&!parsed){bad=true;break}ed[key]=parsed||'';delete ed['_'+key+'Draft']}}if(ed.sameDate)ed.d2=ed.d1||'';if(bad||!dateValid(ed.d1)||!dateValid(ed.d2)){t.textContent='Usa fechas válidas en formato dd-mm-aaaa';h=1}else{ed.n=n;const o=S.find(v=>v.id===ed.id);if(!o||o.e!==ed.e)stamp(ed)}}}
  else h=0;
  if(h){e.stopImmediatePropagation();e.preventDefault()}
 },true);
