@@ -1,30 +1,30 @@
 # Visión del producto
 
-## Propósito
-Crear un recomendador personal que aprenda de lo que cada persona consume, valora, abandona, guarda o descarta. Su objetivo no es ser un catálogo visual, sino ayudar a descubrir obras relevantes y ampliar los intereses del usuario.
-
-## Dominios de contenido
-Los dominios iniciales son libros y películas. El sistema debe permitir incorporar posteriormente series, anime, música, podcasts, videojuegos, cursos, artículos u otros tipos de contenido sin rediseñar el núcleo.
-
-Anime no debe asumirse necesariamente como un dominio excluyente: puede ser una clasificación, formato o medio dentro de películas y series. El modelo debe permitir representar esa distinción sin duplicar una obra.
+Construir un sistema personal de descubrimiento y seguimiento cultural que aprenda de preferencias explícitas e implícitas y recomiende contenidos relevantes, diversos y explicables.
 
 ## Experiencia
-- Interfaz oscura, minimalista y centrada en texto.
-- Sin portadas, posters ni imágenes decorativas.
-- Navegación principal: Descubrir, Mi biblioteca y Perfil.
-- Las recomendaciones deben explicar por qué se sugieren.
-- El usuario mantiene el control sobre sus registros y preferencias.
+- Descubrir: actividad actual, cola y recomendaciones.
+- Mi biblioteca: historial y estados, con filtros por dominio.
+- Perfil: preferencias globales y específicas por dominio.
 
-## Principios del recomendador
-1. Separar gustos históricos de intereses actuales.
-2. Aprender de puntuaciones y de otras interacciones.
-3. Distinguir señales negativas: desinterés, falta de tiempo, dificultad, abandono y descarte.
-4. Evitar recomendaciones repetitivas mediante diversificación.
-5. Permitir recomendaciones dentro y fuera de la zona de confort.
-6. Mantener perfiles por dominio y un perfil general transversal, sin asumir que las preferencias se transfieren automáticamente entre dominios.
-7. Tratar los datos incompletos como desconocidos, no como preferencias negativas.
+## Principios
+1. La utilidad de recomendación prima sobre el volumen del catálogo.
+2. Interfaz minimalista aprobada: fondo oscuro, tipografía clara, acento naranja, tarjetas textuales; no usar imágenes de portada.
+3. El usuario controla sus datos, estados, puntuaciones y señales.
+4. No confundir «no me interesa», «no me gustó» y «no lo consumí».
+5. Nuevos dominios se incorporan mediante módulos, sin reescribir el núcleo.
 
-## No objetivos iniciales
-- No construir una plataforma social.
-- No convertir la interfaz en un servicio de streaming o tienda.
-- No incorporar pagos, suscripciones ni infraestructura multiusuario hasta que exista una necesidad real.
+## Dominios
+- Literatura: novelas, cuentos, poesía, ensayo, historieta/manga según evolución.
+- Audiovisual: películas y documentales.
+- Series: series y miniseries.
+- Anime: dominio independiente con atributos propios (formato, estudio, temporadas/episodios y demografía cuando aplique). Puede incluir series y películas anime. No se modela simplemente como etiqueta de audiovisual.
+- Música: álbumes, sencillos, canciones y artistas.
+- Futuros candidatos: videojuegos, podcasts, fotografía y otros.
+
+## Perfiles de preferencias
+- Global: patrones compartidos que el sistema haya aprendido.
+- Por dominio: gustos y señales específicas.
+- Contextual: intención/interés temporal elegido por el usuario.
+
+La transferencia de preferencias entre dominios debe validarse con interacciones individuales, no asumirse.
