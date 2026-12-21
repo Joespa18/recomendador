@@ -122,7 +122,7 @@ const clToISO=v=>{const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec((v||'').trim());if(!m
 const dateValid=v=>!v||/^\d{4}-\d{2}-\d{2}$/.test(v)&&!!clToISO(isoToCL(v));
 const mxp=()=>Math.max(0,...S.map(x=>x.p||0));
 const main=x=>x.i!=null?x.t:x.k==='p'?(x.o||x.t):(x.ot||x.t);
-const line2=x=>[x.i!=null?x.o:x.k==='p'?(x.o&&x.o!==x.t?x.t:''):(x.ot?x.t:''),x.k==='l'?x.o:'',x.year||''].filter(Boolean).join(' · ');
+const line2=x=>[x.i!=null?x.o:x.k==='p'?(x.o&&x.o!==x.t?x.t:''):(x.ot?x.t:''),x.k==='l'?x.o:(x.director||''),x.year||''].filter(Boolean).join(' · ');
 const gen=x=>x.genresText||((x.g||'').split(' ').filter(Boolean).map(t=>TN[t]).join(' · '));
 const rev=x=>'';
 const ico=x=>x.k==='p'?'🎬 ':'📖 ';
@@ -142,7 +142,7 @@ function list(){
 function sheet(){
  const x=ed,k=x.k;
  if(!x.id){
-  $('#sh').innerHTML='<div class="pn"><h3>Nueva '+(k==='p'?'película':'lectura')+'</h3><label>Título<input data-meta-search data-i="t" value="'+esc(x.t)+'" placeholder="Escribe el título" autocomplete="off"></label><div id="meta-results" class="meta-results"><p class="mu">Puedes guardar solo el título; seleccionar una coincidencia es opcional.</p></div><button type="button" class="interest-btn '+(x.like?'on':'')+'" id="new-interest">'+(x.like?'♥ Me interesa':'♡ Me interesa')+'</button><div class="ac"><button id="sv">Guardar pendiente</button><button id="cx" class="g">Cancelar</button></div></div>';
+  $('#sh').innerHTML='<div class="pn"><h3>Nueva '+(k==='p'?'película':'lectura')+'</h3><label>Título<input data-meta-search data-i="t" value="'+esc(x.t)+'" placeholder="Escribe el título" autocomplete="off"></label><div id="meta-results" class="meta-results"><p class="mu">Puedes guardar solo el título; seleccionar una coincidencia es opcional.</p></div><details class="creator-search"><summary>Buscar por autor o director (opcional)</summary><input data-person-search placeholder="Nombre del autor o director" autocomplete="off"><div id="person-results" class="meta-results"></div></details><button type="button" class="interest-btn '+(x.like?'on':'')+'" id="new-interest">'+(x.like?'♥ Me interesa':'♡ Me interesa')+'</button><div class="ac"><button id="sv">Guardar pendiente</button><button id="cx" class="g">Cancelar</button></div></div>';
  } else {
   const E=EST[k];
   $('#sh').innerHTML='<div class="pn"><h3>Editar '+(k==='p'?'película':'libro')+'</h3><label>Título<input data-i="t" value="'+esc(x.t)+'"></label><label>'+(k==='p'?'Título original':'Autor')+'<input data-i="o" value="'+esc(x.o)+'"></label><label>Estado<select data-i="e">'+E.map(v=>'<option'+(v===x.e?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Nota (opcional)<input data-i="n" type="text" inputmode="decimal" value="'+esc(x.n||'')+'"></label><label>Comentario (opcional)<textarea data-i="comment">'+esc(x.comment||'')+'</textarea></label><button type="button" class="interest-btn '+(x.like?'on':'')+'" id="new-interest">'+(x.like?'♥ Me interesa':'♡ Me interesa')+'</button><div class="ac"><button id="sv">Guardar</button><button id="cx" class="g">Cancelar</button><button id="dl" class="g">Eliminar</button></div></div>';
@@ -296,6 +296,13 @@ document.addEventListener('click',e=>{
 },true);
 const MOVIE_SEARCH_PROXY='https://recomendador-tmdb.joespa18.workers.dev';
 let metaTimer=null,metaSeq=0,metaItems=[];
+let personTimer=null,personSeq=0,personItems=[];
+async function personSearch(kind,query){
+ if(kind==='l'){const r=await fetch('https://openlibrary.org/search/authors.json?q='+encodeURIComponent(query)+'&limit=8');if(!r.ok)throw Error('Open Library no disponible');const d=await r.json();return (d.docs||[]).map(x=>({id:x.key,name:x.name,role:'Autor',works:x.work_count||0,provider:'openlibrary'}));}
+ const r=await fetch(MOVIE_SEARCH_PROXY.replace(/\/$/,'')+'/search/person?query='+encodeURIComponent(query));if(!r.ok)throw Error('TMDB no disponible');const d=await r.json();return (d.results||[]).slice(0,8).map(x=>({id:String(x.id),name:x.name,role:x.known_for_department||'Persona',works:(x.known_for||[]).slice(0,3).map(y=>y.title||y.name).filter(Boolean).join(', '),provider:'tmdb'}));
+}
+document.addEventListener('input',e=>{const input=e.target.closest('[data-person-search]');if(!input)return;clearTimeout(personTimer);const query=input.value.trim(),seq=++personSeq,box=document.querySelector('#person-results');if(query.length<2){box.innerHTML='';return;}box.innerHTML='<p class="mu">Buscando personas…</p>';personTimer=setTimeout(async()=>{try{const data=await personSearch(ed.k,query);if(seq!==personSeq||!document.querySelector('#person-results'))return;personItems=data;box.innerHTML=data.length?data.map((x,i)=>'<button type="button" class="meta-result" data-person-pick="'+i+'" data-person-seq="'+seq+'"><b>'+esc(x.name)+'</b><small>'+esc([x.role,x.works].filter(Boolean).join(' · '))+'</small></button>').join(''):'<p class="mu">No encontré coincidencias.</p>';}catch(err){if(seq===personSeq&&box)box.innerHTML='<p class="mu">No se pudo consultar el catálogo.</p>';console.warn(err);}},350);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-person-pick]');if(!b||Number(b.dataset.personSeq)!==personSeq)return;const p=personItems[Number(b.dataset.personPick)];if(!p)return;if(ed.k==='l'){ed.o=p.name;ed.authorProvider=p.provider;ed.authorProviderId=p.id;}else{ed.director=p.name;ed.directorProvider=p.provider;ed.directorProviderId=p.id;}sheet();e.preventDefault();e.stopImmediatePropagation();},true);
 async function enrichExactTitle(kind,id,title){
  try{
   const results=await metadataSearch(kind,title);if(!results||!results.length)return;
