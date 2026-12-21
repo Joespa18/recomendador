@@ -128,7 +128,11 @@ const rev=x=>'';
 const ico=x=>x.k==='p'?'🎬 ':'📖 ';
 const ni=i=>{const a=CAT[i].split('|'),k=a[0];return{id:Math.max(0,...S.map(x=>x.id))+1,k,t:a[2],o:k==='l'?a[3]:'',ot:'',f:k==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:a[4],p:0}};
 function stamp(x){const t=today();if(x.e==='en curso')x.d1=x.d1||t;else x.d2=x.d2||t}
-function rateSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>Toca tu nota.${x.e===EST[x.k][0]?'':' Se marcará como '+EST[x.k][0]+'.'}</p><div class='nb'>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rt='${n}' data-id='${id}'>${n}</button>`).join('')}</div><div class='ac'><button class='g' id='cx'>Cancelar</button>${x.n?`<button class='g' data-rt='0' data-id='${id}'>Quitar nota</button>`:''}</div></div>`;$('#sh').hidden=false}
+function rateSheet(id){
+ const x=S.find(v=>v.id==id);if(!x)return;finishRating=null;
+ $('#sh').innerHTML='<div class="pn"><h3>'+esc(main(x))+'</h3><p class="mu">'+(x.k==='p'?'¿Cuándo la viste?':'¿Cuándo lo leíste?')+' Puedes añadir una nota y un comentario si quieres.</p><label>Fecha<input id="finish-date" type="date" value="'+(x.d2||today())+'"></label><label>Nota (opcional)</label><div class="nb">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-finish-rating="'+n+'" class="'+(Number(x.n)===n?'on':'')+'">'+n+'</button>').join('')+'</div><label>Comentario (opcional)<textarea id="finish-comment">'+esc(x.comment||'')+'</textarea></label><div class="ac"><button id="finish-save" data-finish-id="'+id+'">Guardar</button><button class="g" id="cx">Cancelar</button></div></div>';
+ $('#sh').hidden=false;
+}
 function abSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>¿Por qué lo dejas?</p>${MOT.map(m=>`<button class='chip' style='display:block;width:100%;margin-bottom:8px;padding:12px' data-mo='${m}' data-id='${id}'>${m}</button>`).join('')}<div class='ac'><button class='g' id='cx'>Cancelar</button></div></div>`;$('#sh').hidden=false}
 const row=x=>`<div class='row' data-id='${x.id}'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small><small>${esc(gen(x))}${x.c?' · ⚠ '+esc(x.c):''}</small></div><span class='bd${x.n?' n':''}' data-rate='${x.id}'>${x.n?fn(x.n):x.e===EST[x.k][0]?'+ nota':esc(x.e)}</span></div>`;
 function list(){
@@ -248,7 +252,7 @@ function recs(k,mode,n){
  for(const r of o){const g=r.x.g.split(' '),jp=g.includes('ja'),m1='m'+g[0];if(jp&&(c.ja||0)>=2)continue;if((c[m1]||0)>=3)continue;out.push(r);if(jp)c.ja=(c.ja||0)+1;c[m1]=(c[m1]||0)+1;if(out.length>=(n||8))break}
  return out;
 }
-const rc2=r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12))),v=rev(x),c=x.i!=null;return `<div class='card'><div class='top'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small></div><span class='bd n'>${p}%</span></div><small>${esc(gen(x))}</small>${v?`<p>${esc(v)}</p>`:''}<p class='mu'>${r.w}</p><div class='ac'><button ${c?`data-qc='${x.i}'`:`data-qs='${x.id}'`}>A mi cola</button><button class='g' ${c?`data-sn='${x.i}'`:`data-rate='${x.id}'`}>${x.k==='p'?'Ya la vi':'Ya lo leí'}</button><button class='g' ${c?`data-nx='${x.i}'`:`data-dx='${x.id}'`}>No me interesa</button></div></div>`};
+const rc2=r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12))),v=rev(x),c=x.i!=null;return `<div class='card'><div class='top'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small></div><span class='bd n'>${p}%</span></div><small>${esc(gen(x))}</small>${v?`<p>${esc(v)}</p>`:''}<p class='mu'>${r.w}</p><div class='ac'><button class='interest-btn' ${c?`data-interest-cat='${x.i}'`:`data-interest='${x.id}'`}>♡ Me interesa</button><button ${c?`data-qc='${x.i}'`:`data-qs='${x.id}'`}>A mi cola</button><button class='g' ${c?`data-sn='${x.i}'`:`data-rate='${x.id}'`}>${x.k==='p'?'Ya la vi':'Ya lo leí'}</button><button class='g' ${c?`data-nx='${x.i}'`:`data-dx='${x.id}'`}>No me interesa</button></div></div>`};
 function descubrir(){
  const k=lk,cur=k==='l'?S.filter(x=>x.k==='l'&&x.e==='en curso'):[],Q=S.filter(x=>x.k===k&&x.e==='pendiente'&&x.p>0).sort((a,b)=>a.p-b.p);
  const next=Q[0],MD=[['lista','Tu lista'],['clasicos','Clásicos'],['joyas','Joyas'],['explorar','Explorar']];
@@ -280,7 +284,7 @@ function render(){
  list();
 }
 document.addEventListener('click',e=>{
- const interest=e.target.closest('[data-interest]');if(interest){const x=S.find(v=>v.id==interest.dataset.interest);if(x){x.like=!x.like;save();render()}e.stopImmediatePropagation();e.preventDefault();return}
+ const interestCat=e.target.closest('[data-interest-cat]');if(interestCat){const n=ni(interestCat.dataset.interestCat);n.p=mxp()+1;n.like=true;S.push(n);save();render();e.stopImmediatePropagation();e.preventDefault();return}const interest=e.target.closest('[data-interest]');if(interest){const x=S.find(v=>v.id==interest.dataset.interest);if(x){x.like=!x.like;save();render()}e.stopImmediatePropagation();e.preventDefault();return}
  const t=e.target.closest('[data-nt],[data-ntv],[data-sn],[data-nx],[data-dx]');if(!t)return;
  const d=t.dataset,g=id=>S.find(v=>v.id==id);
  if(d.nt)ntSheet(d.nt);
@@ -340,6 +344,11 @@ document.addEventListener('click',function(e){
  if(t.id==='im'){if(t.dataset.confirm==='1'&&importPreview){const prev=S,raw=localStorage.getItem(KEY);try{localStorage.setItem(KEY,JSON.stringify(importPreview));S=importPreview;importPreview=null;save();render();const msg=$('#bm');if(msg)msg.textContent='Importación completada: '+S.length+' registros.';t.textContent='Revisar importación';delete t.dataset.confirm;}catch(err){try{if(raw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,raw);}catch(ignore){}S=prev;const msg=$('#bm');if(msg)msg.textContent='No se pudo guardar la importación.';}}else{try{const records=validateImport(JSON.parse($('#bk').value));importPreview=records;const msg=$('#bm');if(msg)msg.textContent='Validación correcta: '+records.length+' registros. Pulsa nuevamente para confirmar el reemplazo.';t.textContent='Confirmar reemplazo';t.dataset.confirm='1';}catch(err){importPreview=null;const msg=$('#bm');if(msg)msg.textContent=err.message||'No se pudo validar la copia.';}}return;}
 });
 
+let finishRating=null;
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-finish-rating]');if(r){finishRating=Number(r.dataset.finishRating);r.parentElement.querySelectorAll('[data-finish-rating]').forEach(b=>b.classList.toggle('on',b===r));e.preventDefault();e.stopImmediatePropagation();return;}
+ const saveBtn=e.target.closest('#finish-save');if(saveBtn){const x=S.find(v=>v.id==saveBtn.dataset.finishId);if(!x)return;const date=$('#finish-date').value||today();if(!dateValid(date))return;x.e=EST[x.k][0];x.d2=date;x.p=0;if(finishRating!==null)x.n=finishRating;x.comment=$('#finish-comment').value.trim();save();finishRating=null;$('#sh').hidden=true;render();e.preventDefault();e.stopImmediatePropagation();}
+},true);
 render();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
