@@ -2,6 +2,8 @@
 
 Última actualización: 20-12-2026
 
+- **v0.5.3 en preparación:** mejora de registro y descubrimiento, interés explícito en cola y autocompletado de libros. La búsqueda TMDB depende del despliegue del proxy seguro.
+
 ## Estado actual
 - **v0.5.2 publicada** en GitHub Pages.
 - La aplicación conserva el modelo heredado `p` (películas) y `l` (libros), con persistencia en `localStorage`.
