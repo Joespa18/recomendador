@@ -11,7 +11,7 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
     if (!allowed.includes(origin)) return new Response("Origin not allowed", { status: 403 });
-    const allowedPath = url.pathname === "/search/movie" || url.pathname === "/search/person" || /^\\/person\\/\\d+\\/movie_credits$/.test(url.pathname) || /^\\/movie\\/\\d+$/.test(url.pathname);
+    const allowedPath = url.pathname === "/search/movie" || url.pathname === "/search/person" || /^\/person\/\d+\/movie_credits$/.test(url.pathname) || /^\/movie\/\d+$/.test(url.pathname);
     if (!allowedPath) return new Response("Not found", { status: 404, headers: corsHeaders });
     const query = (url.searchParams.get("query") || "").trim();
     if ((url.pathname.startsWith("/search/") && (query.length < 2 || query.length > 120))) return Response.json({ results: [] }, { headers: corsHeaders });
