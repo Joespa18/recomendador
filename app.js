@@ -292,11 +292,21 @@ document.addEventListener('click',e=>{
 },true);
 const MOVIE_SEARCH_PROXY='https://recomendador-tmdb.joespa18.workers.dev';
 let metaTimer=null,metaSeq=0,metaItems=[];
+async function enrichExactTitle(kind,id,title){
+ try{
+  const results=await metadataSearch(kind,title);if(!results||!results.length)return;
+  const norm=v=>(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const hit=results.find(v=>norm(v.title)===norm(title)||norm(v.original)===norm(title));if(!hit)return;
+  const x=S.find(v=>v.id===id);if(!x||x.provider)return;
+  x.provider=hit.provider;x.providerId=hit.id;x.year=hit.year||'';x.o=kind==='p'?(hit.original||hit.title):(x.o||hit.author||'');x.ot=kind==='l'?(hit.original||hit.title):x.ot;
+  x.genresText=(kind==='p'?(hit.genres||[]):(hit.subjects||[]).slice(0,6)).join(', ');save();render();
+ }catch(err){console.warn('No se pudieron completar metadatos automáticamente.',err)}
+}
 async function metadataSearch(kind,query){
- const url=kind==='l'?'https://openlibrary.org/search.json?q='+encodeURIComponent(query)+'&limit=8&fields=key,title,author_name,first_publish_year':null;
- if(kind==='l'){const res=await fetch(url);if(!res.ok)throw Error('Open Library no disponible');const data=await res.json();return (data.docs||[]).map(d=>({id:d.key,title:d.title||'',author:(d.author_name||[]).slice(0,2).join(', '),year:d.first_publish_year||'',original:d.title||'',provider:'openlibrary'}));}
+ const url=kind==='l'?'https://openlibrary.org/search.json?q='+encodeURIComponent(query)+'&limit=8&fields=key,title,author_name,first_publish_year,subject':null;
+ if(kind==='l'){const res=await fetch(url);if(!res.ok)throw Error('Open Library no disponible');const data=await res.json();return (data.docs||[]).map(d=>({id:d.key,title:d.title||'',author:(d.author_name||[]).slice(0,2).join(', '),year:d.first_publish_year||'',original:d.title||'',subjects:d.subject||[],provider:'openlibrary'}));}
  if(!MOVIE_SEARCH_PROXY)return null;
- const res=await fetch(MOVIE_SEARCH_PROXY.replace(/\/$/,'')+'/search/movie?query='+encodeURIComponent(query));if(!res.ok)throw Error('Proxy TMDB no disponible');const data=await res.json();return (data.results||[]).slice(0,8).map(d=>({id:String(d.id),title:d.title||'',original:d.original_title||d.title||'',year:(d.release_date||'').slice(0,4),provider:'tmdb'}));
+ const res=await fetch(MOVIE_SEARCH_PROXY.replace(/\/$/,'')+'/search/movie?query='+encodeURIComponent(query));if(!res.ok)throw Error('Proxy TMDB no disponible');const data=await res.json();return (data.results||[]).slice(0,8).map(d=>({id:String(d.id),title:d.title||'',original:d.original_title||d.title||'',year:(d.release_date||'').slice(0,4),genres:(d.genre_ids||[]).map(id=>({28:'Acción',12:'Aventura',16:'Animación',35:'Comedia',80:'Crimen',99:'Documental',18:'Drama',10751:'Familia',14:'Fantasía',36:'Historia',27:'Terror',10402:'Música',9648:'Misterio',10749:'Romance',878:'Ciencia ficción',53:'Suspenso',10752:'Bélica',37:'Western'})[id]).filter(Boolean),provider:'tmdb'}));
 }
 document.addEventListener('input',function(e){
  const input=e.target.closest('[data-meta-search]');if(!input)return;clearTimeout(metaTimer);const query=input.value,seq=++metaSeq,kind=ed.k,box=document.querySelector('#meta-results');
@@ -304,7 +314,7 @@ document.addEventListener('input',function(e){
  metaTimer=setTimeout(async function(){try{const results=await metadataSearch(kind,query);if(seq!==metaSeq||!document.querySelector('#meta-results'))return;if(results===null){box.innerHTML='<p class="mu">La búsqueda de películas requiere configurar el proxy seguro de TMDB. Puedes continuar manualmente.</p>';return;}metaItems=results;box.innerHTML=results.length?results.map(function(v,i){return '<button type="button" class="meta-result" data-meta-pick="'+i+'" data-meta-seq="'+seq+'"><b>'+esc(v.title)+'</b><small>'+esc([v.original!==v.title?v.original:'',v.author,v.year].filter(Boolean).join(' · '))+'</small></button>';}).join(''):'<p class="mu">No encontré coincidencias. Puedes continuar manualmente.</p>';}catch(err){if(seq===metaSeq&&document.querySelector('#meta-results'))box.innerHTML='<p class="mu">No se pudo consultar el catálogo. Puedes continuar manualmente.</p>';console.warn(err);}},350);
 });
 document.addEventListener('click',function(e){const pick=e.target.closest('[data-meta-pick]');if(!pick)return;if(Number(pick.dataset.metaSeq)!==metaSeq)return;const item=metaItems[Number(pick.dataset.metaPick)];if(!item)return;
- if(ed.k==='l'){ed.ot=item.original||item.title;if(!ed.t)ed.t=item.title;if(!ed.o)ed.o=item.author||'';ed.provider='openlibrary';ed.providerId=item.id;}else{ed.o=item.original||item.title;if(!ed.t)ed.t=item.title;ed.provider='tmdb';ed.providerId=item.id;}
+ if(ed.k==='l'){ed.t=item.title||ed.t;ed.ot=item.original||item.title;ed.o=item.author||ed.o;ed.year=item.year||ed.year;ed.genresText=(item.subjects||[]).slice(0,6).join(', ');ed.provider='openlibrary';ed.providerId=item.id;}else{ed.t=item.title||ed.t;ed.o=item.original||item.title;ed.year=item.year||ed.year;ed.genresText=(item.genres||[]).join(', ');ed.provider='tmdb';ed.providerId=item.id;}
  sheet();e.preventDefault();e.stopImmediatePropagation();
 },true);
 
