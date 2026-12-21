@@ -169,7 +169,7 @@ function sheet(){
  const x=ed,k=x.k,E=EST[k],pn=$('#sh .pn'),sc=pn?pn.scrollTop:0;
  const G=Object.keys(TN).map(c=>`<button class='chip${(x.g||'').split(' ').includes(c)?' on':''}' data-tg='${c}'>${TN[c]}</button>`).join('');
  $('#sh').innerHTML=`<div class='pn'><h3>${x.id?'Editar':'Nuevo'} ${k==='p'?'película':'libro'}</h3>
- <label>Título original${k==='l'?' (opcional)':''}<input data-i='${k==='p'?'o':'ot'}' value='${esc(k==='p'?x.o:x.ot)}'></label>
+ <label>Título original${k==='l'?' (opcional)':''}<input data-meta-search data-i='${k==='p'?'o':'ot'}' value='${esc(k==='p'?(x.o||x.t):(x.ot||x.t))}' placeholder='Escribe el título original o en español' autocomplete='off'></label><div id='meta-results' class='meta-results'><p class='mu'>Escribe al menos 2 caracteres para buscar.</p></div>
  <label>Título en español<input data-i='t' value='${esc(x.t)}'></label>
  ${k==='l'?`<label>Autor<input data-i='o' value='${esc(x.o)}'></label>`:''}
  <label>Géneros y temas (toca para marcar)</label><div class='chips wr'>${G}</div>
@@ -328,6 +328,24 @@ document.addEventListener('click',e=>{
  else if(d.dx){const x=g(d.dx);x.e='descartado';x.p=0;save();render()}
  e.stopImmediatePropagation();e.preventDefault();
 },true);
+const MOVIE_SEARCH_PROXY='';
+let metaTimer=null,metaSeq=0,metaItems=[];
+async function metadataSearch(kind,query){
+ const url=kind==='l'?'https://openlibrary.org/search.json?q='+encodeURIComponent(query)+'&limit=8&fields=key,title,author_name,first_publish_year':null;
+ if(kind==='l'){const res=await fetch(url);if(!res.ok)throw Error('Open Library no disponible');const data=await res.json();return (data.docs||[]).map(d=>({id:d.key,title:d.title||'',author:(d.author_name||[]).slice(0,2).join(', '),year:d.first_publish_year||'',original:d.title||'',provider:'openlibrary'}));}
+ if(!MOVIE_SEARCH_PROXY)return null;
+ const res=await fetch(MOVIE_SEARCH_PROXY.replace(/\\/$/,'')+'/search/movie?query='+encodeURIComponent(query));if(!res.ok)throw Error('Proxy TMDB no disponible');const data=await res.json();return (data.results||[]).slice(0,8).map(d=>({id:String(d.id),title:d.title||'',original:d.original_title||d.title||'',year:(d.release_date||'').slice(0,4),provider:'tmdb'}));
+}
+document.addEventListener('input',function(e){
+ const input=e.target.closest('[data-meta-search]');if(!input)return;clearTimeout(metaTimer);const query=input.value,seq=++metaSeq,kind=ed.k,box=document.querySelector('#meta-results');
+ if(query.trim().length<2){box.innerHTML='<p class="mu">Escribe al menos 2 caracteres para buscar.</p>';return;}box.innerHTML='<p class="mu">Buscando coincidencias…</p>';
+ metaTimer=setTimeout(async function(){try{const results=await metadataSearch(kind,query);if(seq!==metaSeq||!document.querySelector('#meta-results'))return;if(results===null){box.innerHTML='<p class="mu">La búsqueda de películas requiere configurar el proxy seguro de TMDB. Puedes continuar manualmente.</p>';return;}metaItems=results;box.innerHTML=results.length?results.map(function(v,i){return '<button type="button" class="meta-result" data-meta-pick="'+i+'" data-meta-seq="'+seq+'"><b>'+esc(v.title)+'</b><small>'+esc([v.original!==v.title?v.original:'',v.author,v.year].filter(Boolean).join(' · '))+'</small></button>';}).join(''):'<p class="mu">No encontré coincidencias. Puedes continuar manualmente.</p>';}catch(err){if(seq===metaSeq&&document.querySelector('#meta-results'))box.innerHTML='<p class="mu">No se pudo consultar el catálogo. Puedes continuar manualmente.</p>';console.warn(err);}},350);
+});
+document.addEventListener('click',function(e){const pick=e.target.closest('[data-meta-pick]');if(!pick)return;if(Number(pick.dataset.metaSeq)!==metaSeq)return;const item=metaItems[Number(pick.dataset.metaPick)];if(!item)return;
+ if(ed.k==='l'){ed.ot=item.original||item.title;if(!ed.t)ed.t=item.title;if(!ed.o)ed.o=item.author||'';ed.provider='openlibrary';ed.providerId=item.id;}else{ed.o=item.original||item.title;if(!ed.t)ed.t=item.title;ed.provider='tmdb';ed.providerId=item.id;}
+ sheet();e.preventDefault();e.stopImmediatePropagation();
+},true);
+
 render();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
