@@ -2,7 +2,7 @@
 
 Última actualización: 20-12-2026
 
-- **v0.5.3 en preparación:** mejoras de registro y descubrimiento, interés explícito en cola y autocompletado de libros. La búsqueda TMDB depende del despliegue del proxy seguro.
+- **v0.5.4 en preparación:** alta rápida por título, enriquecimiento opcional de metadatos, interés explícito y registro de finalización simplificado. La nueva búsqueda de directores en TMDB requiere actualizar el código del Worker desplegado.
 
 ## Estado actual
 - **v0.5.2 publicada** en GitHub Pages.
@@ -29,7 +29,13 @@
 - [ ] Pruebas manuales de regresión en navegador: biblioteca local existente, conteos, IDs, estados, notas, fechas, cola, interés, importación/exportación y autocompletado. La sintaxis JavaScript se verificó; la UI aún no se ejecutó en navegador.
 - [x] Mover el botón de agregar al inicio de Biblioteca y agregarlo también en Descubrir.
 - [x] Mostrar solo el porcentaje en el próximo elemento y la cola.
-- [x] Añadir interés explícito a la cola; suma 10 puntos porcentuales al cálculo de la obra, sin alterar el perfil histórico. Si no hay géneros/temas, el porcentaje permanece como «—».
+- [x] Añadir «Me interesa» a cola y sugerencias; al marcar una sugerencia se incorpora a pendientes/cola y suma hasta 10 puntos porcentuales, sin alterar el perfil histórico. Si no hay géneros/temas, el porcentaje permanece como «—».
+- [x] Simplificar el alta de películas y libros: el título es el único dato obligatorio; el resto puede completarse opcionalmente con resultados de proveedor.
+- [x] Enriquecer automáticamente coincidencias exactas de TMDB/Open Library con año, título original, autor y géneros/categorías disponibles.
+- [x] Añadir búsqueda opcional de autores en Open Library y personas/directores en TMDB.
+- [x] Al marcar una obra como vista/leída, ofrecer fecha, nota y comentario opcionales en un único paso.
+- [ ] Actualizar el código del Worker desplegado en Cloudflare para habilitar `/search/person`; el código fuente actualizado está en `workers/tmdb-proxy.js`.
+- [ ] Pruebas manuales de experiencia y regresión en navegador, incluyendo conservación de la biblioteca local.
 - [x] Actualizar versión de caché PWA y documentación.
 
 **Criterio de salida:** la versión debe funcionar sin APIs, conservar todos los datos locales y ofrecer búsqueda de metadatos opcional. Ninguna API puede ser requisito para agregar o editar una obra.
