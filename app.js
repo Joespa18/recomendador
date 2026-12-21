@@ -68,7 +68,7 @@ function reco(){
  pool=pool.map(x=>({x,s:sc(x),r:rank(x)})).sort((a,b)=>b.r-a.r).slice(0,8);
  const why=x=>{const p=x.g.split(' ').filter(t=>R[t]&&R[t].s>.3).sort((a,b)=>R[b].s-R[a].s).map(t=>TN[t]),n=nw(x).map(t=>TN[t]);return (p.length?'Coincide con lo que mejor puntúas: '+p.join(', ')+'. ':'')+(n.length?'Nuevo para ti: '+n.join(', ')+'.':'')};
  const btn=(a,k,v)=>`<button class="chip${v===a[0]?' on':''}" data-${k}="${a[0]}">${a[1]}</button>`;
- return `<div class="chips">${[['p','Películas'],['l','Libros']].map(a=>btn(a,'rk',rk)).join('')}</div><div class="chips">${MODES.map(a=>btn(a,'rm',rm)).join('')}</div><p class="mu">${DESC[rm]} El porcentaje indica afinidad con tus notas (películas y libros se leen juntos).</p>`+(pool.map(r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12)));return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.t)}</b><span class="bd n">${p}%</span></div><small class="mu">${esc(x.o)}</small><p>${why(x)}</p>${x.i!=null?`<button class="chip" data-ad="${x.i}">+ A pendientes</button>`:''}</div>`}).join('')||'<p class="mu">Aún no hay sugerencias para este modo.</p>');
+ return `<div class="chips">${[['p','Películas'],['l','Libros']].map(a=>btn(a,'rk',rk)).join('')}</div><div class="chips">${MODES.map(a=>btn(a,'rm',rm)).join('')}</div><p class="mu">${DESC[rm]} El porcentaje indica afinidad con tus notas (películas y libros se leen juntos).</p>`+(pool.map(r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12)));return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.t)}</b><span class="bd n">${p}%</span></div><small class="mu">${esc(x.o)}</small>${x.i!=null?`<button class="chip" data-ad="${x.i}">+ A pendientes</button>`:''}</div>`}).join('')||'<p class="mu">Aún no hay sugerencias para este modo.</p>');
 }
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -168,7 +168,7 @@ function recs(k,mode,n){
  const sc=x=>{const g=x.g.split(' ');return g.reduce((a,t)=>a+(R[t]?R[t].s:0),0)/Math.sqrt(g.length)},nw=x=>x.g.split(' ').filter(t=>!R[t]);
  if(mode==='explorar')pool=pool.filter(x=>nw(x).length&&sc(x)>=0);
  const why=x=>{const p=x.g.split(' ').filter(t=>R[t]&&R[t].s>.3).sort((a,b)=>R[b].s-R[a].s).map(t=>TN[t]),n2=nw(x).map(t=>TN[t]);return (p.length?'Coincide con lo que mejor puntúas: '+p.join(', ')+'. ':'')+(n2.length?'Nuevo para ti: '+n2.join(', ')+'.':'')};
- return pool.map(x=>({x,s:sc(x),r:mode==='explorar'?nw(x).length+sc(x)*.3:sc(x),w:why(x)})).sort((a,b)=>b.r-a.r).slice(0,n||8);
+ return pool.map(x=>({x,s:sc(x),r:mode==='explorar'?nw(x).length+sc(x)*.3:sc(x)})).sort((a,b)=>b.r-a.r).slice(0,n||8);
 }
 const rc=r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12))),v=rev(x),c=x.i!=null;return `<div class='card'><div class='top'><div><b>${ico(x)}${esc(main(x))}</b><small>${esc(line2(x))}</small></div><div class='affinity-stack'><span class='bd n'>${p}%</span><button class='heart-btn' ${c?`data-interest-cat='${x.i}'`:`data-interest='${x.id}'`} aria-label='Me interesa' aria-pressed='false'>♡</button></div></div><small>${esc(gen(x))}</small>${brief(x)?`<p class='suggestion-overview'>${esc(brief(x))}</p>`:''}${v?`<p>${esc(v)}</p>`:''}<div class='ac'>${x.i!=null?`<button data-qc='${x.i}'>A mi cola</button><button class='g' data-seen='${x.i}'>Ya lo conozco</button>`:`<button data-qs='${x.id}'>A mi cola</button><button class='g' data-rate='${x.id}'>Ya lo conozco</button>`}</div></div>`};
 function reco(){const b=(a,k,v)=>`<button class='chip${v===a[0]?' on':''}' data-${k}='${a[0]}'>${a[1]}</button>`;
@@ -250,7 +250,7 @@ function recs(k,mode,n){
  const tw={ja:.25},sc=x=>{const g=x.g.split(' ');return g.reduce((a,t)=>a+(R[t]?R[t].s*(tw[t]||1):0),0)/Math.sqrt(g.length)},nw=x=>x.g.split(' ').filter(t=>!R[t]&&t!=='ja');
  if(mode==='explorar')pool=pool.filter(x=>nw(x).length&&sc(x)>=0);
  const why=x=>{const p=x.g.split(' ').filter(t=>t!=='ja'&&R[t]&&R[t].s>.3).sort((a,b)=>R[b].s-R[a].s).map(t=>TN[t]),n2=nw(x).map(t=>TN[t]);return (p.length?'Coincide con lo que mejor puntúas: '+p.join(', ')+'. ':'')+(n2.length?'Nuevo para ti: '+n2.join(', ')+'.':'')};
- const o=pool.map(x=>({x,s:sc(x),r:mode==='explorar'?nw(x).length+sc(x)*.3:sc(x),w:why(x)})).sort((a,b)=>b.r-a.r),out=[],c={};
+ const o=pool.map(x=>({x,s:sc(x),r:mode==='explorar'?nw(x).length+sc(x)*.3:sc(x)})).sort((a,b)=>b.r-a.r),out=[],c={};
  for(const r of o){const g=r.x.g.split(' '),jp=g.includes('ja'),m1='m'+g[0];if(jp&&(c.ja||0)>=2)continue;if((c[m1]||0)>=3)continue;out.push(r);if(jp)c.ja=(c.ja||0)+1;c[m1]=(c[m1]||0)+1;if(out.length>=(n||8))break}
  return out;
 }
