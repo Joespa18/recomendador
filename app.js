@@ -122,8 +122,8 @@ const clToISO=v=>{const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec((v||'').trim());if(!m
 const dateValid=v=>!v||/^\d{4}-\d{2}-\d{2}$/.test(v)&&!!clToISO(isoToCL(v));
 const mxp=()=>Math.max(0,...S.map(x=>x.p||0));
 const main=x=>x.i!=null?x.t:x.k==='p'?(x.o||x.t):(x.ot||x.t);
-const line2=x=>x.i!=null?x.o:[x.k==='p'?(x.o&&x.o!==x.t?x.t:''):(x.ot?x.t:''),x.k==='l'?x.o:''].filter(Boolean).join(' · ');
-const gen=x=>(x.g||'').split(' ').filter(Boolean).map(t=>TN[t]).join(' · ');
+const line2=x=>[x.i!=null?x.o:x.k==='p'?(x.o&&x.o!==x.t?x.t:''):(x.ot?x.t:''),x.k==='l'?x.o:'',x.year||''].filter(Boolean).join(' · ');
+const gen=x=>x.genresText||((x.g||'').split(' ').filter(Boolean).map(t=>TN[t]).join(' · '));
 const rev=x=>'';
 const ico=x=>x.k==='p'?'🎬 ':'📖 ';
 const ni=i=>{const a=CAT[i].split('|'),k=a[0];return{id:Math.max(0,...S.map(x=>x.id))+1,k,t:a[2],o:k==='l'?a[3]:'',ot:'',f:k==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:a[4],p:0}};
@@ -315,7 +315,7 @@ async function metadataSearch(kind,query){
 document.addEventListener('input',function(e){
  const input=e.target.closest('[data-meta-search]');if(!input)return;clearTimeout(metaTimer);const query=input.value,seq=++metaSeq,kind=ed.k,box=document.querySelector('#meta-results');
  if(query.trim().length<2){box.innerHTML='<p class="mu">Escribe al menos 2 caracteres para buscar.</p>';return;}box.innerHTML='<p class="mu">Buscando coincidencias…</p>';
- metaTimer=setTimeout(async function(){try{const results=await metadataSearch(kind,query);if(seq!==metaSeq||!document.querySelector('#meta-results'))return;if(results===null){box.innerHTML='<p class="mu">La búsqueda de películas requiere configurar el proxy seguro de TMDB. Puedes continuar manualmente.</p>';return;}metaItems=results;box.innerHTML=results.length?results.map(function(v,i){return '<button type="button" class="meta-result" data-meta-pick="'+i+'" data-meta-seq="'+seq+'"><b>'+esc(v.title)+'</b><small>'+esc([v.original!==v.title?v.original:'',v.author,v.year].filter(Boolean).join(' · '))+'</small></button>';}).join(''):'<p class="mu">No encontré coincidencias. Puedes continuar manualmente.</p>';}catch(err){if(seq===metaSeq&&document.querySelector('#meta-results'))box.innerHTML='<p class="mu">No se pudo consultar el catálogo. Puedes continuar manualmente.</p>';console.warn(err);}},350);
+ metaTimer=setTimeout(async function(){try{const results=await metadataSearch(kind,query);if(seq!==metaSeq||!document.querySelector('#meta-results'))return;if(results===null){box.innerHTML='<p class="mu">La búsqueda de películas requiere configurar el proxy seguro de TMDB. Puedes continuar manualmente.</p>';return;}metaItems=results;box.innerHTML=results.length?results.map(function(v,i){return '<button type="button" class="meta-result" data-meta-pick="'+i+'" data-meta-seq="'+seq+'"><b>'+esc(v.title)+'</b><small>'+esc([v.original!==v.title?v.original:'',v.author,v.year,(v.genres||[]).slice(0,3).join(', '),(v.subjects||[]).slice(0,3).join(', ')].filter(Boolean).join(' · '))+'</small></button>';}).join(''):'<p class="mu">No encontré coincidencias. Puedes continuar manualmente.</p>';}catch(err){if(seq===metaSeq&&document.querySelector('#meta-results'))box.innerHTML='<p class="mu">No se pudo consultar el catálogo. Puedes continuar manualmente.</p>';console.warn(err);}},350);
 });
 document.addEventListener('click',function(e){const pick=e.target.closest('[data-meta-pick]');if(!pick)return;if(Number(pick.dataset.metaSeq)!==metaSeq)return;const item=metaItems[Number(pick.dataset.metaPick)];if(!item)return;
  if(ed.k==='l'){ed.t=item.title||ed.t;ed.ot=item.original||item.title;ed.o=item.author||ed.o;ed.year=item.year||ed.year;ed.genresText=(item.subjects||[]).slice(0,6).join(', ');ed.provider='openlibrary';ed.providerId=item.id;}else{ed.t=item.title||ed.t;ed.o=item.original||item.title;ed.year=item.year||ed.year;ed.genresText=(item.genres||[]).join(', ');ed.provider='tmdb';ed.providerId=item.id;}
