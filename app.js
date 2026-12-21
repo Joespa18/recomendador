@@ -114,36 +114,6 @@ function stats(){
   return `<section class="card"><h3>${k==='p'?'Películas':'Libros'}</h3><p>${L.length} en total · ${L.filter(x=>x.e===EST[k][0]).length} ${k==='p'?'vistas':'leídos'} · ${L.filter(x=>x.e==='pendiente').length} pendientes · ${L.filter(x=>x.e==='abandonado').length} abandonados</p><p>Nota promedio: <b>${avg}</b> (${R.length} con nota)</p>${dist.map((c,i)=>`<div class="bar"><span>${i+1}</span><div><i style="width:${c/mx*100}%"></i></div><em>${c}</em></div>`).join('')}<h4>Mejor puntuados</h4><ol>${top.map(x=>`<li>${esc(x.t)} <span class="mu">${fn(x.n)}</span></li>`).join('')}</ol>${au}</section>`}).join('');
  return cards+`<section class="card"><h3>Datos y copia de seguridad</h3><p class="mu">La biblioteca se guarda en este navegador. Descarga periódicamente una copia JSON y consérvala fuera del dispositivo. La importación primero valida y previsualiza; no reemplaza tus datos sin una segunda confirmación.</p><p id="storage-status" class="mu">Guardado en este dispositivo.</p><textarea id="bk" placeholder="También puedes pegar aquí una copia JSON para revisarla antes de importar."></textarea><div class="ac"><button id="ex">Exportar JSON</button><button id="im" class="g">Revisar importación</button></div><p id="bm" class="mu" aria-live="polite"></p></section>`;
 }
-document.addEventListener('click',e=>{
- if(e.target.id==='sh'){$('#sh').hidden=true;return}
- const t=e.target.closest('button,.row');if(!t)return;
- if(t.dataset.rk){rk=t.dataset.rk;render()}
- else if(t.dataset.rm){rm=t.dataset.rm;render()}
- else if(t.dataset.ad){const a=CAT[+t.dataset.ad].split('|');S.push({id:Math.max(0,...S.map(x=>x.id))+1,k:a[0],t:a[2],o:a[3],f:a[0]==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:a[4]});save();render()}
- else if(t.dataset.t){tab=t.dataset.t;flt='todos';q='';render()}
- else if(t.dataset.f){flt=t.dataset.f;render()}
- else if(t.classList.contains('row')){ed={...S.find(x=>x.id==t.dataset.id)};sheet()}
- else if(t.id==='add'){ed={k:lk,t:'',o:'',ot:'',f:lk==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:'',p:0};sheet()}
- else if(t.dataset.n){ed.n=+t.dataset.n;sheet()}
- else if(t.id==='cx'){$('#sh').hidden=true}
- else if(t.id==='sv'){
-  if(!ed.t.trim()){t.textContent='Falta el título';return}
-  if(ed.id){S=S.map(x=>x.id===ed.id?ed:x)}else{ed.id=Math.max(0,...S.map(x=>x.id))+1;S.push(ed)}
-  save();$('#sh').hidden=true;render()}
- else if(t.id==='dl'){
-  if(t.dataset.ok){S=S.filter(x=>x.id!==ed.id);save();$('#sh').hidden=true;render()}
-  else{t.dataset.ok=1;t.textContent='Toca de nuevo para eliminar'}}
- else if(t.id==='ex'){exportBackup()}
- else if(t.id==='im'){if(t.dataset.confirm==='1'&&importPreview){const previous=S,previousRaw=localStorage.getItem(KEY);try{localStorage.setItem(KEY,JSON.stringify(importPreview));S=importPreview;importPreview=null;t.textContent='Revisar importación';delete t.dataset.confirm;$('#bm').textContent=`Importación completada: ${S.length} registros. La biblioteca anterior fue reemplazada.`;render()}catch(err){try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw)}catch(rollbackError){console.error('Falló la restauración del respaldo anterior.',rollbackError)}S=previous;$('#bm').textContent='No se pudo guardar la importación. Se conservó la biblioteca anterior.';console.error(err)}}else{try{const parsed=JSON.parse($('#bk').value),records=validateImport(parsed);importPreview=records;$('#bm').textContent=`Validación correcta: ${records.length} registros. Actualmente tienes ${S.length}. Si confirmas, se reemplazará la biblioteca actual. Pulsa Importar nuevamente para confirmar.`;t.textContent='Confirmar reemplazo';t.dataset.confirm='1'}catch(err){importPreview=null;t.textContent='Revisar importación';delete t.dataset.confirm;$('#bm').textContent=err.message||'No se pudo validar la copia.'}}}
-});
-document.addEventListener('input',e=>{
- const t=e.target;
- if(t.id==='q'){q=t.value;list()}
- else if(t.dataset.date){const key=t.dataset.date;const iso=clToISO(t.value);ed['_'+key+'Draft']=t.value;if(iso){ed[key]=iso;if(ed.sameDate&&key==='d1')ed.d2=iso}}
- else if(t.dataset.i){const i=t.dataset.i;ed[i]=i==='n'?t.value:t.value;if(i==='e')sheet()}
-});
-document.addEventListener('change',e=>{if(e.target.id==='same-date'){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2)}sheet()}});
-;
 S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||'';x.like=!!x.like});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fd=d=>new Date(d+'T00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
@@ -192,7 +162,6 @@ function affinityPercent(x){
  const R=prof(),score=tags.reduce((sum,t)=>sum+(R[t]?R[t].s:0),0)/Math.sqrt(tags.length);
  return Math.max(1,Math.min(99,Math.round(50+score*12)));
 }
-const affinityBadge=x=>{const p=affinityPercent(x);return p==null?'<span class="bd">—</span>':`<span class="bd n">${p}%</span>`};
 function recs(k,mode,n){
  const R=prof(),seen=new Set(S.map(x=>x.k+'|'+x.t));
  const CA=CAT.map((l,i)=>{const a=l.split('|');return{k:a[0],f:a[1],t:a[2],o:a[3],g:a[4],i}}).filter(x=>x.k===k&&!seen.has(x.k+'|'+x.t));
