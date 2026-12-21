@@ -122,7 +122,7 @@ const clToISO=v=>{const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec((v||'').trim());if(!m
 const dateValid=v=>!v||/^\d{4}-\d{2}-\d{2}$/.test(v)&&!!clToISO(isoToCL(v));
 const mxp=()=>Math.max(0,...S.map(x=>x.p||0));
 const main=x=>x.i!=null?x.t:x.k==='p'?(x.o||x.t):(x.ot||x.t);
-const line2=x=>[x.i!=null?x.o:x.k==='p'?(x.o&&x.o!==x.t?x.t:''):(x.ot?x.t:''),x.k==='l'?x.o:(x.director||''),x.year||''].filter(Boolean).join(' · ');
+const line2=x=>[x.i!=null?x.o:x.k==='p'?(x.o&&x.o!==x.t?x.o:''):(x.ot?x.ot:''),x.k==='l'?x.o:(x.director||''),x.year||''].filter(Boolean).join(' · ');
 const gen=x=>x.genresText||((x.g||'').split(' ').filter(Boolean).map(t=>TN[t]).join(' · '));
 const rev=x=>'';
 const ico=x=>x.k==='p'?'🎬 ':'📖 ';
