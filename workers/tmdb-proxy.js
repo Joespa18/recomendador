@@ -19,7 +19,9 @@ export default {
     const upstream = new URL("https://api.themoviedb.org/3" + url.pathname);
     if (url.pathname.startsWith("/search/")) { upstream.searchParams.set("query", query); upstream.searchParams.set("include_adult", "false"); }
     if (url.pathname === "/movie/" + url.pathname.split("/")[2]) upstream.searchParams.set("append_to_response", "credits");
-    upstream.searchParams.set("language", "es-CL");
+    const requestedLanguage = url.searchParams.get("language");
+    const language = requestedLanguage === "en-US" ? "en-US" : "es-CL";
+    upstream.searchParams.set("language", language);
     const response = await fetch(upstream, {
       headers: { Authorization: "Bearer " + env.TMDB_READ_TOKEN, accept: "application/json" }
     });
