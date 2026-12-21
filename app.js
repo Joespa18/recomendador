@@ -284,7 +284,7 @@ function render(){
  list();
 }
 document.addEventListener('click',e=>{
- const interestCat=e.target.closest('[data-interest-cat]');if(interestCat){const n=ni(interestCat.dataset.interestCat);n.p=mxp()+1;n.like=true;S.push(n);save();render();e.stopImmediatePropagation();e.preventDefault();return}const interest=e.target.closest('[data-interest]');if(interest){const x=S.find(v=>v.id==interest.dataset.interest);if(x){x.like=!x.like;save();render()}e.stopImmediatePropagation();e.preventDefault();return}
+ const interestCat=e.target.closest('[data-interest-cat]');if(interestCat){const n=ni(interestCat.dataset.interestCat);n.p=mxp()+1;n.like=true;S.push(n);save();render();e.stopImmediatePropagation();e.preventDefault();return}const interest=e.target.closest('[data-interest]');if(interest){const x=S.find(v=>v.id==interest.dataset.interest);if(x){x.like=!x.like;if(x.like&&x.e==='pendiente'&&!(x.p>0))x.p=mxp()+1;save();render()}e.stopImmediatePropagation();e.preventDefault();return}
  const t=e.target.closest('[data-nt],[data-ntv],[data-sn],[data-nx],[data-dx]');if(!t)return;
  const d=t.dataset,g=id=>S.find(v=>v.id==id);
  if(d.nt)ntSheet(d.nt);
