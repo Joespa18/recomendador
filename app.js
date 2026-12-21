@@ -254,7 +254,7 @@ function recs(k,mode,n){
  for(const r of o){const g=r.x.g.split(' '),jp=g.includes('ja'),m1='m'+g[0];if(jp&&(c.ja||0)>=2)continue;if((c[m1]||0)>=3)continue;out.push(r);if(jp)c.ja=(c.ja||0)+1;c[m1]=(c[m1]||0)+1;if(out.length>=(n||8))break}
  return out;
 }
-const rc2=r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12+(x.like?10:0)))),c=x.i!=null,title=x.originalTitle||x.t,person=x.k==='l'?(x.author||x.o):(x.director||x.o),year=x.year||'',genres=x.genresText||gen(x),overview=x.overview||x.description||'';return `<div class='card'><div class='top'><div><b>${esc(title)}</b></div><div class='affinity-stack'><span class='bd n'>${p}%</span><button class='heart-btn${x.like?' on':''}' ${c?`data-interest-cat='${x.i}'`:`data-interest='${x.id}'`} aria-label='Me interesa' aria-pressed='${!!x.like}'>${x.like?'♥':'♡'}</button></div></div><small>${esc([person,year].filter(Boolean).join(' · '))}</small>${genres?`<small>${esc(genres)}</small>`:''}${overview?`<p class='suggestion-overview'>${esc(overview)}</p>`:''}<div class='ac'><button ${c?`data-qc='${x.i}'`:`data-qs='${x.id}'`}>A mi cola</button><button class='g' ${c?`data-sn='${x.i}'`:`data-rate='${x.id}'`}>${x.k==='p'?'Ya la vi':'Ya lo leí'}</button><button class='g' ${c?`data-nx='${x.i}'`:`data-dx='${x.id}'`}>No me interesa</button></div></div>`};
+const rc2=r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12+(x.like?10:0)))),c=x.i!=null,title=x.originalTitle||x.t,person=x.k==='l'?(x.author||x.o):(x.director||x.o),year=x.year||'',genres=x.genresText||gen(x),overview=x.overview||x.description||'';return `<div class='card' data-suggest-title='${esc(x.t)}' data-suggest-kind='${x.k}'><div class='top'><div><b>${esc(title)}</b></div><div class='affinity-stack'><span class='bd n'>${p}%</span><button class='heart-btn${x.like?' on':''}' ${c?`data-interest-cat='${x.i}'`:`data-interest='${x.id}'`} aria-label='Me interesa' aria-pressed='${!!x.like}'>${x.like?'♥':'♡'}</button></div></div><small class='suggestion-person-year'>${esc([person,year].filter(Boolean).join(' · '))}</small><small class='suggestion-genres'>${esc(genres)}</small><p class='suggestion-overview'>${esc(overview)}</p><div class='ac'><button ${c?`data-qc='${x.i}'`:`data-qs='${x.id}'`}>A mi cola</button><button class='g' ${c?`data-sn='${x.i}'`:`data-rate='${x.id}'`}>${x.k==='p'?'Ya la vi':'Ya lo leí'}</button><button class='g' ${c?`data-nx='${x.i}'`:`data-dx='${x.id}'`}>No me interesa</button></div></div>`};
 function descubrir(){
  const k=lk,cur=k==='l'?S.filter(x=>x.k==='l'&&x.e==='en curso'):[],Q=S.filter(x=>x.k===k&&x.e==='pendiente'&&x.p>0).sort((a,b)=>a.p-b.p);
  const next=Q[0],MD=[['lista','Tu lista'],['clasicos','Clásicos'],['joyas','Joyas'],['explorar','Explorar']];
@@ -278,7 +278,7 @@ function render(){
  const m=$('#main');
  if(tab==='s'){m.innerHTML=stats();return}
  const kc=`<div class='seg'>${[['p','🎬 Películas'],['l','📖 Libros']].map(a=>`<button class='${lk===a[0]?'on':''}' data-lk='${a[0]}'>${a[1]}</button>`).join('')}</div>`;
- if(tab==='d'){m.innerHTML=kc+descubrir();return}
+ if(tab==='d'){m.innerHTML=kc+descubrir();hydrateSuggestions();return}
  const L=S.filter(x=>x.k===lk),f=flt==='todos'?EST[lk][0]:flt;
  const st=[EST[lk][0],'abandonado','pendiente',...(lk==='p'?['incompleta']:[]),'descartado'];
  const ch=[...st,'confirmar'].map(s=>{const n=s==='confirmar'?L.filter(x=>x.c).length:L.filter(x=>x.e===s).length;return `<button class='chip${f===s?' on':''}' data-f='${s}'>${s==='confirmar'?'Por confirmar':lab(lk,s)} ${n}</button>`}).join('');
@@ -335,6 +335,33 @@ async function metadataSearch(kind,query){
  if(kind==='l'){const res=await fetch(url);if(!res.ok)throw Error('Open Library no disponible');const data=await res.json();return (data.docs||[]).map(d=>({id:d.key,title:d.title||'',author:(d.author_name||[]).slice(0,2).join(', '),year:d.first_publish_year||'',original:d.title||'',subjects:d.subject||[],provider:'openlibrary'}));}
  if(!MOVIE_SEARCH_PROXY)return null;
  const res=await fetch(MOVIE_SEARCH_PROXY.replace(/\/$/,'')+'/search/movie?query='+encodeURIComponent(query));if(!res.ok)throw Error('Proxy TMDB no disponible');const data=await res.json();const base=(data.results||[]).slice(0,8);return Promise.all(base.map(async d=>{let director='';try{const z=await fetch(MOVIE_SEARCH_PROXY.replace(/\/$/,'')+'/movie/'+d.id);if(z.ok){const det=await z.json();director=(det.credits?.crew||[]).find(v=>v.job==='Director')?.name||'';}}catch(e){}return{id:String(d.id),title:d.title||'',original:d.original_title||d.title||'',year:(d.release_date||'').slice(0,4),author:director,genres:(d.genre_ids||[]).map(id=>({28:'Acción',12:'Aventura',16:'Animación',35:'Comedia',80:'Crimen',99:'Documental',18:'Drama',10751:'Familia',14:'Fantasía',36:'Historia',27:'Terror',10402:'Música',9648:'Misterio',10749:'Romance',878:'Ciencia ficción',53:'Suspenso',10752:'Bélica',37:'Western'})[id]).filter(Boolean),overview:d.overview||'',provider:'tmdb'};}));
+}
+const suggestionMetaCache=new Map();
+function normTitle(v){return(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+async function hydrateSuggestions(){
+ const cards=[...document.querySelectorAll('[data-suggest-title]')];
+ await Promise.all(cards.map(async card=>{
+  const kind=card.dataset.suggestKind,title=card.dataset.suggestTitle,key=kind+'|'+title;
+  if(suggestionMetaCache.has(key)){applySuggestionMeta(card,suggestionMetaCache.get(key));return}
+  try{let meta=null;
+   if(kind==='p'){
+    const r=await fetch(MOVIE_SEARCH_PROXY+'/search/movie?query='+encodeURIComponent(title));if(!r.ok)throw Error('TMDB search failed');
+    const d=await r.json(),n=normTitle(title),hit=(d.results||[]).find(x=>normTitle(x.original_title)===n||normTitle(x.title)===n)||(d.results||[])[0];
+    if(hit){let detail={};const dr=await fetch(MOVIE_SEARCH_PROXY+'/movie/'+hit.id);if(dr.ok)detail=await dr.json();meta={title:hit.original_title||hit.title,person:(detail.credits?.crew||[]).find(x=>x.job==='Director')?.name||'',year:(hit.release_date||'').slice(0,4),genres:(detail.genres||[]).map(x=>x.name).join(', '),overview:hit.overview||''};}
+   }else{
+    const r=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(title)+'&limit=8&fields=key,title,author_name,first_publish_year,subject');if(!r.ok)throw Error('Open Library search failed');
+    const d=await r.json(),n=normTitle(title),hit=(d.docs||[]).find(x=>normTitle(x.title)===n)||(d.docs||[])[0];
+    if(hit)meta={title:hit.title,person:(hit.author_name||[]).slice(0,2).join(', '),year:hit.first_publish_year||'',genres:(hit.subject||[]).slice(0,5).join(', '),overview:''};
+   }
+   if(meta){suggestionMetaCache.set(key,meta);applySuggestionMeta(card,meta);}
+  }catch(err){console.warn('No se pudieron enriquecer sugerencias:',title,err)}
+ }));
+}
+function applySuggestionMeta(card,m){
+ const title=card.querySelector('.top b');if(title&&m.title)title.textContent=m.title;
+ const person=card.querySelector('.suggestion-person-year');if(person)person.textContent=[m.person,m.year].filter(Boolean).join(' · ');
+ const genres=card.querySelector('.suggestion-genres');if(genres)genres.textContent=m.genres||'';
+ const overview=card.querySelector('.suggestion-overview');if(overview)overview.textContent=m.overview||'';
 }
 document.addEventListener('input',function(e){
  const input=e.target.closest('[data-meta-search]');if(!input)return;clearTimeout(metaTimer);const query=input.value,seq=++metaSeq,kind=ed.k,box=document.querySelector('#meta-results');
