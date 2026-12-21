@@ -136,22 +136,14 @@ function list(){
  $('#ls').innerHTML=L.map(row).join('')||'<p class="mu">Sin resultados.</p>';
 }
 function sheet(){
- const x=ed,k=x.k,E=EST[k],pn=$('#sh .pn'),sc=pn?pn.scrollTop:0;
- const G=Object.keys(TN).map(c=>`<button class='chip${(x.g||'').split(' ').includes(c)?' on':''}' data-tg='${c}'>${TN[c]}</button>`).join('');
- $('#sh').innerHTML=`<div class='pn'><h3>${x.id?'Editar':'Nuevo'} ${k==='p'?'película':'libro'}</h3>
- <label>Título original${k==='l'?' (opcional)':''}<input data-meta-search data-i='${k==='p'?'o':'ot'}' value='${esc(k==='p'?(x.o||x.t):(x.ot||x.t))}' placeholder='Escribe el título original o en español' autocomplete='off'></label><div id='meta-results' class='meta-results'><p class='mu'>Escribe al menos 2 caracteres para buscar.</p></div>
- <label>Título en español<input data-i='t' value='${esc(x.t)}'></label>
- ${k==='l'?`<label>Autor<input data-i='o' value='${esc(x.o)}'></label>`:''}
- <label>Géneros y temas (toca para marcar)</label><div class='chips wr'>${G}</div>
- <label>Estado<select data-i='e'>${E.map(s=>`<option${s===x.e?' selected':''}>${s}</option>`).join('')}</select></label>
- <label>Nota</label><div class='nb'>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n='${n}' class='${Math.floor(x.n)===n?'on':''}'>${n}</button>`).join('')}</div>
- <label>Nota exacta (por ejemplo 8,5)<input data-i='n' type='text' inputmode='decimal' placeholder='8,5' value='${x.n||''}'></label>
- ${x.e==='abandonado'||x.e==='incompleta'?`<label>Motivo<input data-i='m' list='ml' value='${esc(x.m)}'><datalist id='ml'>${MOT.map(s=>`<option value='${s}'>`).join('')}</datalist></label>`:''}
- <label>Inicio (dd-mm-aaaa)<input type='text' inputmode='numeric' placeholder='dd-mm-aaaa' data-date='d1' value='${esc(x._d1Draft??isoToCL(x.d1||''))}'></label><label><input id='same-date' type='checkbox' ${x.sameDate?'checked':''} style='width:auto'> La fecha de término es la misma que la de inicio</label><label>Fin (dd-mm-aaaa)<input type='text' inputmode='numeric' placeholder='dd-mm-aaaa' data-date='d2' value='${esc(x._d2Draft??isoToCL(x.d2||''))}' ${x.sameDate?'disabled':''}></label>
- <label>Por confirmar (borra el texto cuando lo verifiques)<input data-i='c' value='${esc(x.c)}'></label>
- ${x.e==='pendiente'?`<button class='chip' id='qq'>${x.p>0?'Quitar de mi cola':'Agregar a mi cola'}</button>`:''}
- <div class='ac'><button id='sv'>Guardar</button><button id='cx' class='g'>Cancelar</button>${x.id?'<button id="dl" class="g">Eliminar</button>':''}</div></div>`;
- $('#sh').hidden=false;const p2=$('#sh .pn');if(p2)p2.scrollTop=sc;
+ const x=ed,k=x.k;
+ if(!x.id){
+  $('#sh').innerHTML='<div class="pn"><h3>Nueva '+(k==='p'?'película':'lectura')+'</h3><label>Título<input data-meta-search data-i="t" value="'+esc(x.t)+'" placeholder="Escribe el título" autocomplete="off"></label><div id="meta-results" class="meta-results"><p class="mu">Puedes guardar solo el título; seleccionar una coincidencia es opcional.</p></div><button type="button" class="interest-btn '+(x.like?'on':'')+'" id="new-interest">'+(x.like?'♥ Me interesa':'♡ Me interesa')+'</button><div class="ac"><button id="sv">Guardar pendiente</button><button id="cx" class="g">Cancelar</button></div></div>';
+ } else {
+  const E=EST[k];
+  $('#sh').innerHTML='<div class="pn"><h3>Editar '+(k==='p'?'película':'libro')+'</h3><label>Título<input data-i="t" value="'+esc(x.t)+'"></label><label>'+(k==='p'?'Título original':'Autor')+'<input data-i="o" value="'+esc(x.o)+'"></label><label>Estado<select data-i="e">'+E.map(v=>'<option'+(v===x.e?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Nota (opcional)<input data-i="n" type="text" inputmode="decimal" value="'+esc(x.n||'')+'"></label><label>Comentario (opcional)<textarea data-i="comment">'+esc(x.comment||'')+'</textarea></label><button type="button" class="interest-btn '+(x.like?'on':'')+'" id="new-interest">'+(x.like?'♥ Me interesa':'♡ Me interesa')+'</button><div class="ac"><button id="sv">Guardar</button><button id="cx" class="g">Cancelar</button><button id="dl" class="g">Eliminar</button></div></div>';
+ }
+ $('#sh').hidden=false;
 }
 function prof(){const w={},now=Date.now();
  S.filter(x=>x.e===EST[x.k][0]&&x.n&&x.g).forEach(x=>{const d=x.d2?(now-new Date(x.d2))/864e5:9999,wt=1+Math.exp(-d/120);x.g.split(' ').forEach(g=>{const a=w[g]=w[g]||{s:0,w:0};a.s+=wt*(x.n-7);a.w+=wt})});
@@ -329,8 +321,9 @@ document.addEventListener('click',function(e){
  if(t.dataset.rm){rm=t.dataset.rm;render();return;}
  if(t.dataset.f){flt=t.dataset.f;render();return;}
  if(t.id==='add'){ed={k:lk,t:'',o:'',ot:'',f:lk==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:'',p:0,like:false};sheet();return;}
+ if(t.id==='new-interest'){ed.like=!ed.like;sheet();return;}
  if(t.classList.contains('row')&&t.dataset.id){const x=S.find(v=>v.id==t.dataset.id);if(x){ed={...x};sheet();}return;}
- if(t.id==='sv'){if(ed.id){S=S.map(x=>x.id===ed.id?ed:x);}else{ed.id=Math.max(0,...S.map(x=>Number(x.id)||0))+1;S.push(ed);}save();$('#sh').hidden=true;render();return;}
+ if(t.id==='sv'){const title=(ed.t||'').trim();if(!title){t.textContent='Escribe un título';return;}ed.t=title;const raw=String(ed.n||'').trim().replace(',','.');ed.n=raw?Number(raw):0;if(!Number.isFinite(ed.n)||ed.n<0||ed.n>10){t.textContent='Nota inválida';return;}if(!ed.id){ed.id=Math.max(0,...S.map(x=>Number(x.id)||0))+1;ed.k=lk;ed.e='pendiente';ed.p=0;ed.like=!!ed.like;S.push(ed);}else S=S.map(x=>x.id===ed.id?ed:x);save();$('#sh').hidden=true;render();if(!ed.provider)enrichExactTitle(ed.k,ed.id,title);return;}
  if(t.id==='cx'){$('#sh').hidden=true;return;}
  if(t.id==='dl'){if(t.dataset.ok){S=S.filter(x=>x.id!==ed.id);save();$('#sh').hidden=true;render();}else{t.dataset.ok='1';t.textContent='Toca de nuevo para eliminar';}return;}
  if(t.id==='ex'){exportBackup();return;}
