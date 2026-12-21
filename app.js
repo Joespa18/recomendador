@@ -144,7 +144,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{if(e.target.id==='same-date'){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2)}sheet()}});
 ;
-S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||''});
+S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||'';x.like=!!x.like});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fd=d=>new Date(d+'T00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
 const isoToCL=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.slice(8,10)+'-'+v.slice(5,7)+'-'+v.slice(0,4):(v||'');
@@ -192,7 +192,7 @@ function affinityPercent(x){
  const R=prof(),score=tags.reduce((sum,t)=>sum+(R[t]?R[t].s:0),0)/Math.sqrt(tags.length);
  return Math.max(1,Math.min(99,Math.round(50+score*12)));
 }
-const affinityBadge=x=>{const p=affinityPercent(x);return p==null?'<span class="bd">Afinidad —</span>':`<span class="bd n">Afinidad ${p}%</span>`};
+const affinityBadge=x=>{const p=affinityPercent(x);return p==null?'<span class="bd">—</span>':`<span class="bd n">${p}%</span>`};
 function recs(k,mode,n){
  const R=prof(),seen=new Set(S.map(x=>x.k+'|'+x.t));
  const CA=CAT.map((l,i)=>{const a=l.split('|');return{k:a[0],f:a[1],t:a[2],o:a[3],g:a[4],i}}).filter(x=>x.k===k&&!seen.has(x.k+'|'+x.t));
@@ -291,10 +291,13 @@ function descubrir(){
  const k=lk,cur=k==='l'?S.filter(x=>x.k==='l'&&x.e==='en curso'):[],Q=S.filter(x=>x.k===k&&x.e==='pendiente'&&x.p>0).sort((a,b)=>a.p-b.p);
  const next=Q[0],MD=[['lista','Tu lista'],['clasicos','Clásicos'],['joyas','Joyas'],['explorar','Explorar']];
  const current=cur.map(x=>`<div class='card'><div class='top'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small></div>${affinityBadge(x)}</div>${x.d1?`<small>Desde el ${fd(x.d1)}</small>`:''}<div class='ac'><button class='g' data-nt='${x.id}'>${x.nt?'Mi nota por ahora: '+fn(x.nt):'+ Nota por ahora'}</button></div><div class='ac'><button data-rate='${x.id}'>Terminé</button><button class='g' data-ab='${x.id}'>Abandonar</button><button class='g' data-ed='${x.id}'>Editar</button></div></div>`).join('');
- const nextSection=`<h3>${k==='p'?'Mi próxima película':'Mi próxima lectura'}</h3>`+(next?`<div class='card next-card'><div class='top'><div><b>${esc(main(next))}</b><small>${esc(line2(next))}</small></div>${affinityBadge(next)}</div><small>${esc(gen(next))}</small><div class='ac'>${k==='l'?`<button data-st='${next.id}'>Empezar a leer</button>`:''}<button class='g' data-ed='${next.id}'>Editar</button></div></div>`:`<p class='mu'>Aún no tienes una ${k==='p'?'próxima película':'próxima lectura'} priorizada. Agrega un título a tu cola.</p>`);
- const queue=`<h3>Cola completa</h3><p class='mu'>Ordena tus próximos títulos. La afinidad se calcula a partir de tus puntuaciones y géneros/temas registrados.</p>`+(Q.map((x,i)=>`<div class='card'><div class='top'><div><b>${i+1}. ${esc(main(x))}</b><small>${esc(line2(x))}</small></div>${affinityBadge(x)}</div><small>${esc(gen(x))}</small><div class='ac'>${k==='l'?`<button data-st='${x.id}'>Empezar</button>`:''}<button class='g' data-up='${x.id}' aria-label='Subir prioridad'>↑</button><button class='g' data-dn='${x.id}' aria-label='Bajar prioridad'>↓</button><button class='g' data-dq='${x.id}'>Quitar</button></div></div>`).join('')||'<p class="mu">Tu cola está vacía. Agrega títulos desde las sugerencias.</p>');
- return (k==='l'?'<h3>En curso</h3>'+(current||'<p class="mu">No tienes lecturas en curso.</p>'):'')+nextSection+queue+`<h3>Sugerencias para ti</h3><div class='chips'>${MD.map(a=>`<button class='chip${rm===a[0]?' on':''}' data-rm='${a[0]}'>${a[1]}</button>`).join('')}</div><p class='mu'>${DESC[rm]} El porcentaje es una estimación de afinidad basada en tus notas y temas; no representa una probabilidad de que te guste.</p>`+(recs(k,rm).map(rc2).join('')||`<p class="mu">Sin sugerencias en este modo por ahora.</p>`);
+ const nextSection=`<h3>${k==='p'?'Mi próxima película':'Mi próxima lectura'}</h3>`+(next?`<div class='card next-card'><div class='top'><div><b>${esc(main(next))}</b><small>${esc(line2(next))}</small></div>${affinityBadge(next)}</div><small>${esc(gen(next))}</small><div class='ac'><button class='interest-btn${next.like?' on':''}' data-interest='${next.id}' aria-pressed='${!!next.like}'>${next.like?'♥ Me interesa':'♡ Me interesa'}</button>${k==='l'?`<button data-st='${next.id}'>Empezar a leer</button>`:''}<button class='g' data-ed='${next.id}'>Editar</button></div></div>`:`<p class='mu'>Aún no tienes una ${k==='p'?'próxima película':'próxima lectura'} priorizada. Agrega un título a tu cola.</p>`);
+ const queue=`<h3>Cola completa</h3><p class='mu'>Ordena tus próximos títulos. El porcentaje combina tus preferencias y tu interés personal.</p>`+(Q.map((x,i)=>`<div class='card'><div class='top'><div><b>${i+1}. ${esc(main(x))}</b><small>${esc(line2(x))}</small></div>${affinityBadge(x)}</div><small>${esc(gen(x))}</small><div class='ac'><button class='interest-btn${x.like?' on':''}' data-interest='${x.id}' aria-pressed='${!!x.like}'>${x.like?'♥ Me interesa':'♡ Me interesa'}</button>${k==='l'?`<button data-st='${x.id}'>Empezar</button>`:''}<button class='g' data-up='${x.id}' aria-label='Subir prioridad'>↑</button><button class='g' data-dn='${x.id}' aria-label='Bajar prioridad'>↓</button><button class='g' data-dq='${x.id}'>Quitar</button></div></div>`).join('')||'<p class="mu">Tu cola está vacía. Agrega títulos desde las sugerencias.</p>');
+ return `<button class='fab add-top' id='add'>+ Agregar ${k==='p'?'película':'libro'}</button>`+(k==='l'?'<h3>En curso</h3>'+(current||'<p class="mu">No tienes lecturas en curso.</p>'):'')+nextSection+queue+`<h3>Sugerencias para ti</h3><div class='chips'>${MD.map(a=>`<button class='chip${rm===a[0]?' on':''}' data-rm='${a[0]}'>${a[1]}</button>`).join('')}</div><p class='mu'>${DESC[rm]} El porcentaje es una estimación de afinidad basada en tus notas y temas; no representa una probabilidad de que te guste.</p>`+(recs(k,rm).map(rc2).join('')||`<p class="mu">Sin sugerencias en este modo por ahora.</p>`);
 }
+
+function affinityPercent(x){const tags=(x.g||'').split(' ').filter(Boolean);if(!tags.length)return null;const R=prof(),score=tags.reduce((sum,t)=>sum+(R[t]?R[t].s:0),0)/Math.sqrt(tags.length);return Math.max(1,Math.min(99,Math.round(50+score*12+(x.like?10:0))))}
+const affinityBadge=x=>{const p=affinityPercent(x);return p==null?'<span class="bd">—</span>':`<span class="bd n">${p}%</span>`};
 const cmp2=(a,b)=>a.e===EST[a.k][0]&&b.e===EST[b.k][0]?(b.n||0)-(a.n||0):(a.p>0?a.p:1e9)-(b.p>0?b.p:1e9);
 const row2=x=>`<div class='row' data-id='${x.id}'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small><small>${esc(gen(x))}${x.c?' · ⚠ '+esc(x.c):''}</small>${x.m&&(x.e==='abandonado'||x.e==='incompleta')?`<small>Motivo: ${esc(x.m)}</small>`:''}</div>${x.e==='pendiente'?`<span class='bd${x.p>0?' n':''}' ${x.p>0?`data-dq='${x.id}'`:`data-qs='${x.id}'`}>${x.p>0?'En cola ✓':'+ cola'}</span>`:x.e===EST[x.k][0]?`<span class='bd${x.n?' n':''}' data-rate='${x.id}'>${x.n?fn(x.n):'+ nota'}</span>`:`<span class='bd'>${esc(x.e)}</span>`}</div>`;
 function list(){
@@ -311,10 +314,11 @@ function render(){
  const L=S.filter(x=>x.k===lk),f=flt==='todos'?EST[lk][0]:flt;
  const st=[EST[lk][0],'abandonado','pendiente',...(lk==='p'?['incompleta']:[]),'descartado'];
  const ch=[...st,'confirmar'].map(s=>{const n=s==='confirmar'?L.filter(x=>x.c).length:L.filter(x=>x.e===s).length;return `<button class='chip${f===s?' on':''}' data-f='${s}'>${s==='confirmar'?'Por confirmar':lab(lk,s)} ${n}</button>`}).join('');
- m.innerHTML=kc+`<input id='q' placeholder='Buscar en tu biblioteca…' value='${esc(q)}'><div class='chips'>${ch}</div><div id='ls'></div><button class='fab' id='add'>+ Agregar ${lk==='p'?'película':'libro'}</button>`;
+ m.innerHTML=kc+`<button class='fab add-top' id='add'>+ Agregar ${lk==='p'?'película':'libro'}</button><input id='q' placeholder='Buscar en tu biblioteca…' value='${esc(q)}'><div class='chips'>${ch}</div><div id='ls'></div>`;
  list();
 }
 document.addEventListener('click',e=>{
+ const interest=e.target.closest('[data-interest]');if(interest){const x=S.find(v=>v.id==interest.dataset.interest);if(x){x.like=!x.like;save();render()}e.stopImmediatePropagation();e.preventDefault();return}
  const t=e.target.closest('[data-nt],[data-ntv],[data-sn],[data-nx],[data-dx]');if(!t)return;
  const d=t.dataset,g=id=>S.find(v=>v.id==id);
  if(d.nt)ntSheet(d.nt);
