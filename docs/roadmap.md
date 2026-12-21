@@ -2,7 +2,7 @@
 
 Última actualización: 20-12-2026
 
-- **v0.5.3 en preparación:** mejora de registro y descubrimiento, interés explícito en cola y autocompletado de libros. La búsqueda TMDB depende del despliegue del proxy seguro.
+- **v0.5.3 en preparación:** mejoras de registro y descubrimiento, interés explícito en cola y autocompletado de libros. La búsqueda TMDB depende del despliegue del proxy seguro.
 
 ## Estado actual
 - **v0.5.2 publicada** en GitHub Pages.
@@ -20,12 +20,16 @@
 - [x] Notas decimales: aceptar coma y punto y guardar un número normalizado.
 - [x] Fechas con formato visible dd-mm-aaaa y almacenamiento ISO; la entrada directa no usa calendario semanal.
 - [x] Añadir opción «La fecha de término es la misma que la de inicio».
-- [ ] Integración de metadatos (se posterga a una entrega posterior): adaptadores TMDB, Open Library y AniList. TMDB requiere configurar un proxy seguro en Cloudflare; no se publica ninguna credencial.
-- [ ] Mostrar resultados seleccionables; no autocompletar silenciosamente ni sobrescribir datos personales existentes.
-- [ ] Permitir continuar manualmente si no hay resultados o falla una API.
-- [ ] Guardar proveedor e ID externo como referencia, sin convertirlos en ID interno.
-- [ ] No exponer credenciales privadas en el frontend. TMDB requiere autenticación de aplicación; su token no se incluirá en el repositorio ni en el JavaScript público. La integración se habilitará mediante proxy/backend seguro o se mantendrá desactivada hasta disponer de él.
-- [ ] Pruebas manuales de regresión en navegador: biblioteca local existente, conteos, IDs, estados, notas, fechas, cola, importación y exportación. La sintaxis y los archivos se verificaron; la UI no se ejecutó en navegador.
+- [x] Búsqueda de libros con Open Library: consulta mientras se escribe, resultados seleccionables y continuidad manual si falla o no hay coincidencias.
+- [x] Interfaz de búsqueda de películas preparada para TMDB mediante proxy seguro; falta desplegar el Worker y configurar su URL en `MOVIE_SEARCH_PROXY`.
+- [x] Mostrar resultados seleccionables; no autocompletar silenciosamente ni sobrescribir campos manuales ya informados.
+- [x] Permitir continuar manualmente si no hay resultados o falla una API.
+- [x] Guardar proveedor e ID externo como referencia, sin convertirlos en ID interno.
+- [x] No exponer credenciales privadas en el frontend. Se agregó `workers/tmdb-proxy.js`; el token debe configurarse como secreto `TMDB_READ_TOKEN` en Cloudflare y la URL del Worker debe configurarse en `MOVIE_SEARCH_PROXY`.
+- [ ] Pruebas manuales de regresión en navegador: biblioteca local existente, conteos, IDs, estados, notas, fechas, cola, interés, importación/exportación y autocompletado. La sintaxis JavaScript se verificó; la UI aún no se ejecutó en navegador.
+- [x] Mover el botón de agregar al inicio de Biblioteca y agregarlo también en Descubrir.
+- [x] Mostrar solo el porcentaje en el próximo elemento y la cola.
+- [x] Añadir interés explícito a la cola; suma 10 puntos porcentuales al cálculo de la obra, sin alterar el perfil histórico. Si no hay géneros/temas, el porcentaje permanece como «—».
 - [x] Actualizar versión de caché PWA y documentación.
 
 **Criterio de salida:** la versión debe funcionar sin APIs, conservar todos los datos locales y ofrecer búsqueda de metadatos opcional. Ninguna API puede ser requisito para agregar o editar una obra.
