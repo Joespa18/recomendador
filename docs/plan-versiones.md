@@ -10,7 +10,7 @@ La v0.4 está publicada en GitHub Pages. Usa una aplicación estática, JavaScri
 
 ## v0.5 — Mejoras de uso y metadatos
 
-**v0.5.2 fue el punto de partida; v0.5.3 incorpora mejoras adicionales.** Se completaron los cambios de estados, cola, afinidad, formulario de notas/fechas y privacidad del repositorio. La búsqueda de metadatos y las pruebas manuales en navegador quedan explícitamente pendientes; no se consideran verificadas ni habilitadas en esta publicación.
+**v0.5.2 fue el punto de partida; v0.5.3 está en preparación.** Se implementaron los cambios de interfaz, el interés explícito y la búsqueda de libros. TMDB está preparado mediante Worker, pero aún no está habilitado hasta desplegarlo y configurar su URL. Las pruebas manuales de regresión siguen pendientes.
 
 ### Estados y próximo elemento
 - Películas: estados relevantes `pendiente`, `visto`, `incompleta`, `abandonado` y `descartado`. No se usa «en curso» como estado de película.
@@ -23,6 +23,14 @@ La v0.4 está publicada en GitHub Pages. Usa una aplicación estática, JavaScri
 - No confundir el siguiente elemento con la cola completa. La prioridad 1 determina qué título se destaca; la gestión/reordenamiento de la cola puede permanecer disponible en su sección correspondiente.
 - Si no hay elemento en prioridad 1, mostrar un estado vacío útil y una acción para agregar uno.
 - Los datos antiguos se migran de forma conservadora y auditable.
+
+### Registro, descubrimiento e interés personal (v0.5.3)
+- El botón para agregar una obra aparece al inicio de Biblioteca y también en Descubrir.
+- El formulario permite buscar libros mientras se escribe mediante Open Library. Los resultados son seleccionables y se conservan los datos manuales existentes.
+- La búsqueda de películas usa TMDB a través de un Cloudflare Worker. El código del Worker está en `workers/tmdb-proxy.js`; para habilitarla hay que desplegarlo, guardar el token como secreto `TMDB_READ_TOKEN` y configurar su URL en `MOVIE_SEARCH_PROXY` dentro de `app.js`.
+- En la cola se puede marcar «Me interesa». Esta señal es distinta de una valoración: expresa intención de consumo, no satisfacción.
+- La marca de interés añade 10 puntos porcentuales a la estimación de esa obra, sin modificar el perfil histórico de géneros. Si la obra no tiene géneros/temas, el porcentaje sigue siendo «—».
+- En la cola y el próximo elemento se muestra solo el porcentaje, sin la palabra «Afinidad».
 
 ### Formulario y fechas
 - La nota admite coma o punto decimal y se normaliza a número. **Implementado:** el campo acepta ambos separadores y valida el rango de 0 a 10.
