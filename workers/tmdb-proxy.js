@@ -11,11 +11,11 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
     if (!allowed.includes(origin)) return new Response("Origin not allowed", { status: 403 });
-    if (url.pathname !== "/search/movie") return new Response("Not found", { status: 404 });
+    if (!["/search/movie", "/search/person"].includes(url.pathname)) return new Response("Not found", { status: 404 });
     const query = (url.searchParams.get("query") || "").trim();
     if (query.length < 2 || query.length > 120) return Response.json({ results: [] }, { headers: corsHeaders });
     if (!env.TMDB_READ_TOKEN) return new Response("TMDB token not configured", { status: 503, headers: corsHeaders });
-    const upstream = new URL("https://api.themoviedb.org/3/search/movie");
+    const upstream = new URL("https://api.themoviedb.org/3" + url.pathname);
     upstream.searchParams.set("query", query);
     upstream.searchParams.set("include_adult", "false");
     upstream.searchParams.set("language", "es-CL");
