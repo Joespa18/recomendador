@@ -329,6 +329,7 @@ document.addEventListener('click',function(e){
  if(t.dataset.f){flt=t.dataset.f;render();return;}
  if(t.id==='add'){ed={k:lk,t:'',o:'',ot:'',f:lk==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:'',p:0,like:false};sheet();return;}
  if(t.classList.contains('row')&&t.dataset.id){const x=S.find(v=>v.id==t.dataset.id);if(x){ed={...x};sheet();}return;}
+ if(t.id==='sv'){if(ed.id){S=S.map(x=>x.id===ed.id?ed:x);}else{ed.id=Math.max(0,...S.map(x=>Number(x.id)||0))+1;S.push(ed);}save();$('#sh').hidden=true;render();return;}
  if(t.id==='cx'){$('#sh').hidden=true;return;}
  if(t.id==='dl'){if(t.dataset.ok){S=S.filter(x=>x.id!==ed.id);save();$('#sh').hidden=true;render();}else{t.dataset.ok='1';t.textContent='Toca de nuevo para eliminar';}return;}
  if(t.id==='ex'){exportBackup();return;}
