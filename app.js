@@ -322,7 +322,7 @@ document.addEventListener('input',function(e){
  if(t.dataset.date){const key=t.dataset.date,iso=clToISO(t.value);ed['_'+key+'Draft']=t.value;if(iso){ed[key]=iso;if(ed.sameDate&&key==='d1')ed.d2=iso;}return;}
  if(t.dataset.i&&ed){const key=t.dataset.i;ed[key]=t.value;}
 });
-document.addEventListener('change',function(e){if(e.target.id==='same-date'&&ed){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2);}sheet();}});
+document.addEventListener('change',function(e){if(!ed)return;if(e.target.id==='same-date'){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2);}sheet();}else if(e.target.dataset.i==='e'){ed.e=e.target.value;sheet();}});
 document.addEventListener('click',function(e){
  const t=e.target.closest('button,.row');if(!t)return;
  if(t.dataset.t){tab=t.dataset.t;flt='todos';q='';render();return;}
