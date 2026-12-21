@@ -298,7 +298,7 @@ document.addEventListener('click',e=>{
  else if(d.dx){const x=g(d.dx);x.e='descartado';x.p=0;save();render()}
  e.stopImmediatePropagation();e.preventDefault();
 },true);
-const MOVIE_SEARCH_PROXY='';
+const MOVIE_SEARCH_PROXY='https://recomendador-tmdb.joespa18.workers.dev';
 let metaTimer=null,metaSeq=0,metaItems=[];
 async function metadataSearch(kind,query){
  const url=kind==='l'?'https://openlibrary.org/search.json?q='+encodeURIComponent(query)+'&limit=8&fields=key,title,author_name,first_publish_year':null;
