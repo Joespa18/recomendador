@@ -343,7 +343,7 @@ async function hydrateSuggestions(){
   if(cached){applySuggestionMeta(card,cached);return}
   try{let meta=null;
    if(kind==='p'){
-    const base=MOVIE_SEARCH_PROXY.replace(/\\/$/,'');
+    const base=MOVIE_SEARCH_PROXY.replace(/\/$/,'');
     const r=await fetch(base+'/search/movie?query='+encodeURIComponent(title)+'&language=es-CL');if(!r.ok)throw Error('TMDB search failed');
     const d=await r.json(),n=normTitle(title),hit=(d.results||[]).find(x=>normTitle(x.original_title)===n||normTitle(x.title)===n)||(d.results||[])[0];
     if(hit){
@@ -364,7 +364,7 @@ async function hydrateSuggestions(){
 }
 function applySuggestionMeta(card,m){
  if(!card.isConnected)return;
- const original=card.querySelector('.suggestion-original-title');if(original&&m.originalTitle)original.textContent=original.textContent.replace(/^\\d+\\.\\s*/,'')&&original.textContent.match(/^\\d+\\.\\s*/)?original.textContent.match(/^\\d+\\.\\s*/)[0]+m.originalTitle:m.originalTitle;
+ const original=card.querySelector('.suggestion-original-title');if(original&&m.originalTitle){const prefix=(original.textContent.match(/^\d+\.\s*/) || [''])[0];original.textContent=prefix+m.originalTitle;}
  const local=card.querySelector('.suggestion-local-title');if(local){local.textContent=m.localizedTitle||'';local.hidden=!m.localizedTitle||normTitle(m.localizedTitle)===normTitle(m.originalTitle);}
  const person=card.querySelector('.suggestion-person-year');if(person)person.textContent=[m.person, m.year].filter(Boolean).join(' · ');
  const genres=card.querySelector('.suggestion-genres');if(genres&&m.genres)genres.textContent=m.genres;
