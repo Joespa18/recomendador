@@ -303,6 +303,19 @@ async function personSearch(kind,query){
  if(kind==='l'){const r=await fetch('https://openlibrary.org/search/authors.json?q='+encodeURIComponent(query)+'&limit=8');if(!r.ok)throw Error('Open Library no disponible');const d=await r.json();return (d.docs||[]).map(x=>({id:x.key,name:x.name,role:'Autor',works:x.work_count||0,provider:'openlibrary'}));}
  const r=await fetch(MOVIE_SEARCH_PROXY.replace(/\/$/,'')+'/search/person?query='+encodeURIComponent(query));if(!r.ok)throw Error('TMDB no disponible');const d=await r.json();return (d.results||[]).slice(0,8).map(x=>({id:String(x.id),name:x.name,role:x.known_for_department||'Persona',works:(x.known_for||[]).slice(0,3).map(y=>y.title||y.name).filter(Boolean).join(', '),provider:'tmdb'}));
 }
+async function personWorks(person){
+ if(ed.k==='l'){
+  const key=String(person.id).split('/').pop();
+  const r=await fetch('https://openlibrary.org/authors/'+key+'/works.json?limit=100');
+  if(!r.ok)throw Error('Open Library no disponible');
+  const d=await r.json();
+  return(d.entries||[]).map(x=>({title:x.title||'',year:x.first_publish_date||'',id:x.key,provider:'openlibrary',author:person.name})).sort((a,b)=>(b.year||'').localeCompare(a.year||''));
+ }
+ const r=await fetch(MOVIE_SEARCH_PROXY+'/person/'+encodeURIComponent(person.id)+'/movie_credits');
+ if(!r.ok)throw Error('TMDB no disponible');
+ const d=await r.json();
+ return(d.crew||[]).filter(x=>x.job==='Director').map(x=>({title:x.title||x.original_title||'',original:x.original_title||x.title||'',year:(x.release_date||'').slice(0,4),id:String(x.id),provider:'tmdb',director:person.name,overview:x.overview||'',genres:(x.genre_ids||[]).map(id=>({28:'Acción',12:'Aventura',16:'Animación',35:'Comedia',80:'Crimen',99:'Documental',18:'Drama',10749:'Romance',878:'Ciencia ficción',53:'Suspenso',27:'Terror'})[id]).filter(Boolean)})).sort((a,b)=>(b.year||'').localeCompare(a.year||''));
+}
 document.addEventListener('input',e=>{const input=e.target.closest('[data-person-search]');if(!input)return;clearTimeout(personTimer);const query=input.value.trim(),seq=++personSeq,box=document.querySelector('#person-results');if(query.length<2){box.innerHTML='';return;}box.innerHTML='<p class="mu">Buscando personas…</p>';personTimer=setTimeout(async()=>{try{const data=await personSearch(ed.k,query);if(seq!==personSeq||!document.querySelector('#person-results'))return;personItems=data;box.innerHTML=data.length?data.map((x,i)=>'<button type="button" class="meta-result" data-person-pick="'+i+'" data-person-seq="'+seq+'"><b>'+esc(x.name)+'</b><small>'+esc(x.role)+'</small></button>').join(''):'<p class="mu">No encontré coincidencias.</p>';}catch(err){if(seq===personSeq&&box)box.innerHTML='<p class="mu">No se pudo consultar el catálogo.</p>';console.warn(err);}},350);});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-person-pick]');if(!b||Number(b.dataset.personSeq)!==personSeq)return;const p=personItems[Number(b.dataset.personPick)],box=document.querySelector('#person-results');if(!p)return;box.innerHTML='<p class="mu">Cargando obras…</p>';try{const works=await personWorks(p);if(!box.isConnected)return;personWorkItems=works;selectedPerson=p;box.innerHTML=works.slice(0,60).map((w,i)=>'<button type="button" class="meta-result" data-person-work="'+i+'"><b>'+esc(w.original||w.title)+'</b><small>'+esc([w.year,p.name].filter(Boolean).join(' · '))+'</small></button>').join('')||'<p class="mu">No encontré obras para esta persona.</p>';}catch(err){box.innerHTML='<p class="mu">No se pudieron cargar sus obras.</p>';console.warn(err)}e.preventDefault();e.stopImmediatePropagation();},true);
  let personWorkItems=[],selectedPerson=null;
