@@ -33,3 +33,10 @@ header{position:fixed;top:auto;bottom:0;left:0;right:0;padding:6px 8px calc(6px 
 main{padding-bottom:96px}.seg{display:flex;background:var(--bd);border-radius:12px;padding:3px;margin-bottom:10px}.seg button{flex:1;padding:10px;border:0;border-radius:10px;background:none;color:var(--tx);font:inherit;font-weight:600}.seg .on{background:var(--cd);box-shadow:0 1px 3px #0003}.card{box-shadow:0 1px 2px #0001}
 
 .next-card{border-color:var(--ac);box-shadow:0 0 0 1px #f28c3822}.next-card .bd{white-space:nowrap}.card .top .bd{margin-left:8px}
+
+.add-top{margin:4px 0 14px}
+.meta-results{margin:-4px 0 12px;max-height:220px;overflow:auto}
+.meta-result{display:block;width:100%;text-align:left;padding:10px 12px;margin:4px 0;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+.meta-result small{display:block;color:var(--mu);margin-top:3px}
+.interest-btn{padding:8px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+.interest-btn.on{border-color:var(--ac);color:var(--ac);font-weight:700}
