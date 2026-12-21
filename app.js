@@ -303,7 +303,7 @@ async function metadataSearch(kind,query){
  const url=kind==='l'?'https://openlibrary.org/search.json?q='+encodeURIComponent(query)+'&limit=8&fields=key,title,author_name,first_publish_year':null;
  if(kind==='l'){const res=await fetch(url);if(!res.ok)throw Error('Open Library no disponible');const data=await res.json();return (data.docs||[]).map(d=>({id:d.key,title:d.title||'',author:(d.author_name||[]).slice(0,2).join(', '),year:d.first_publish_year||'',original:d.title||'',provider:'openlibrary'}));}
  if(!MOVIE_SEARCH_PROXY)return null;
- const res=await fetch(MOVIE_SEARCH_PROXY.replace(/\\/$/,'')+'/search/movie?query='+encodeURIComponent(query));if(!res.ok)throw Error('Proxy TMDB no disponible');const data=await res.json();return (data.results||[]).slice(0,8).map(d=>({id:String(d.id),title:d.title||'',original:d.original_title||d.title||'',year:(d.release_date||'').slice(0,4),provider:'tmdb'}));
+ const res=await fetch(MOVIE_SEARCH_PROXY.replace(/\/$/,'')+'/search/movie?query='+encodeURIComponent(query));if(!res.ok)throw Error('Proxy TMDB no disponible');const data=await res.json();return (data.results||[]).slice(0,8).map(d=>({id:String(d.id),title:d.title||'',original:d.original_title||d.title||'',year:(d.release_date||'').slice(0,4),provider:'tmdb'}));
 }
 document.addEventListener('input',function(e){
  const input=e.target.closest('[data-meta-search]');if(!input)return;clearTimeout(metaTimer);const query=input.value,seq=++metaSeq,kind=ed.k,box=document.querySelector('#meta-results');
@@ -314,6 +314,26 @@ document.addEventListener('click',function(e){const pick=e.target.closest('[data
  if(ed.k==='l'){ed.ot=item.original||item.title;if(!ed.t)ed.t=item.title;if(!ed.o)ed.o=item.author||'';ed.provider='openlibrary';ed.providerId=item.id;}else{ed.o=item.original||item.title;if(!ed.t)ed.t=item.title;ed.provider='tmdb';ed.providerId=item.id;}
  sheet();e.preventDefault();e.stopImmediatePropagation();
 },true);
+
+document.addEventListener('input',function(e){
+ const t=e.target;
+ if(t.id==='q'){q=t.value;list();return;}
+ if(t.dataset.date){const key=t.dataset.date,iso=clToISO(t.value);ed['_'+key+'Draft']=t.value;if(iso){ed[key]=iso;if(ed.sameDate&&key==='d1')ed.d2=iso;}return;}
+ if(t.dataset.i&&ed){const key=t.dataset.i;ed[key]=t.value;}
+});
+document.addEventListener('change',function(e){if(e.target.id==='same-date'&&ed){ed.sameDate=e.target.checked;if(ed.sameDate){ed.d2=ed.d1||'';ed._d2Draft=isoToCL(ed.d2);}sheet();}});
+document.addEventListener('click',function(e){
+ const t=e.target.closest('button,.row');if(!t)return;
+ if(t.dataset.t){tab=t.dataset.t;flt='todos';q='';render();return;}
+ if(t.dataset.rm){rm=t.dataset.rm;render();return;}
+ if(t.dataset.f){flt=t.dataset.f;render();return;}
+ if(t.id==='add'){ed={k:lk,t:'',o:'',ot:'',f:lk==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:'',p:0,like:false};sheet();return;}
+ if(t.classList.contains('row')&&t.dataset.id){const x=S.find(v=>v.id==t.dataset.id);if(x){ed={...x};sheet();}return;}
+ if(t.id==='cx'){$('#sh').hidden=true;return;}
+ if(t.id==='dl'){if(t.dataset.ok){S=S.filter(x=>x.id!==ed.id);save();$('#sh').hidden=true;render();}else{t.dataset.ok='1';t.textContent='Toca de nuevo para eliminar';}return;}
+ if(t.id==='ex'){exportBackup();return;}
+ if(t.id==='im'){if(t.dataset.confirm==='1'&&importPreview){const prev=S,raw=localStorage.getItem(KEY);try{localStorage.setItem(KEY,JSON.stringify(importPreview));S=importPreview;importPreview=null;save();render();const msg=$('#bm');if(msg)msg.textContent='Importación completada: '+S.length+' registros.';t.textContent='Revisar importación';delete t.dataset.confirm;}catch(err){try{if(raw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,raw);}catch(ignore){}S=prev;const msg=$('#bm');if(msg)msg.textContent='No se pudo guardar la importación.';}}else{try{const records=validateImport(JSON.parse($('#bk').value));importPreview=records;const msg=$('#bm');if(msg)msg.textContent='Validación correcta: '+records.length+' registros. Pulsa nuevamente para confirmar el reemplazo.';t.textContent='Confirmar reemplazo';t.dataset.confirm='1';}catch(err){importPreview=null;const msg=$('#bm');if(msg)msg.textContent=err.message||'No se pudo validar la copia.';}}return;}
+});
 
 render();
 
