@@ -323,7 +323,7 @@ async function enrichExactTitle(kind,id,title){
   const norm=v=>(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const hit=results.find(v=>norm(v.title)===norm(title)||norm(v.original)===norm(title));if(!hit)return;
   const x=S.find(v=>v.id===id);if(!x||x.provider)return;
-  x.provider=hit.provider;x.providerId=hit.id;x.year=hit.year||'';x.o=kind==='p'?(hit.original||hit.title):(x.o||hit.author||'');x.ot=kind==='l'?(hit.original||hit.title):x.ot;
+  x.provider=hit.provider;x.providerId=hit.id;x.year=hit.year||'';x.o=kind==='p'?(hit.original||hit.title):(x.o||hit.author||'');if(kind==='p'){x.originalTitle=hit.original||hit.title;x.localizedTitle=hit.title&&hit.title!==x.originalTitle?hit.title:'';}x.ot=kind==='l'?(hit.original||hit.title):x.ot;
   x.genresText=(kind==='p'?(hit.genres||[]):(hit.subjects||[]).slice(0,6)).join(', ');save();render();
  }catch(err){console.warn('No se pudieron completar metadatos automáticamente.',err)}
 }
@@ -377,7 +377,7 @@ document.addEventListener('input',function(e){
  metaTimer=setTimeout(async function(){try{const results=await metadataSearch(kind,query);if(seq!==metaSeq||!document.querySelector('#meta-results'))return;if(results===null){box.innerHTML='<p class="mu">La búsqueda de películas requiere configurar el proxy seguro de TMDB. Puedes continuar manualmente.</p>';return;}metaItems=results;box.innerHTML=results.length?results.map(function(v,i){return '<button type="button" class="meta-result" data-meta-pick="'+i+'" data-meta-seq="'+seq+'"><b>'+esc(v.original||v.title)+'</b><small>'+esc([v.year,v.author].filter(Boolean).join(' · '))+'</small></button>';}).join(''):'<p class="mu">No encontré coincidencias. Puedes continuar manualmente.</p>';}catch(err){if(seq===metaSeq&&document.querySelector('#meta-results'))box.innerHTML='<p class="mu">No se pudo consultar el catálogo. Puedes continuar manualmente.</p>';console.warn(err);}},350);
 });
 document.addEventListener('click',function(e){const pick=e.target.closest('[data-meta-pick]');if(!pick)return;if(Number(pick.dataset.metaSeq)!==metaSeq)return;const item=metaItems[Number(pick.dataset.metaPick)];if(!item)return;
- if(ed.k==='l'){ed.t=item.original||item.title||ed.t;ed.ot=item.original||item.title;ed.o=item.author||ed.o;ed.author=item.author||'';ed.year=item.year||ed.year;ed.genresText=(item.subjects||[]).slice(0,6).join(', ');ed.provider='openlibrary';ed.providerId=item.id;}else{ed.t=item.title||item.original||ed.t;ed.originalTitle=item.original||item.title;ed.o=item.original||item.title;ed.director=item.author||'';ed.year=item.year||ed.year;ed.genresText=(item.genres||[]).join(', ');ed.overview=item.overview||'';ed.provider='tmdb';ed.providerId=item.id;}
+ if(ed.k==='l'){ed.t=item.original||item.title||ed.t;ed.ot=item.original||item.title;ed.o=item.author||ed.o;ed.author=item.author||'';ed.year=item.year||ed.year;ed.genresText=(item.subjects||[]).slice(0,6).join(', ');ed.provider='openlibrary';ed.providerId=item.id;}else{ed.t=item.title||item.original||ed.t;ed.originalTitle=item.original||item.title;ed.localizedTitle=item.title&&item.title!==ed.originalTitle?item.title:'';ed.o=item.original||item.title;ed.director=item.author||'';ed.year=item.year||ed.year;ed.genresText=(item.genres||[]).join(', ');ed.overview=item.overview||'';ed.provider='tmdb';ed.providerId=item.id;}
  sheet();e.preventDefault();e.stopImmediatePropagation();
 },true);
 
