@@ -4,7 +4,7 @@ const KEY='biblioteca-v1', BACKUP_VERSION=1;let S,tab='d',lk='p',flt='todos',q='
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed}}catch(e){console.warn('No se pudo leer la biblioteca local.',e)}return []}
 function notify(message,ok=true){let el=document.querySelector('#app-toast');if(!el){el=document.createElement('div');el.id='app-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=message;el.className=ok?'show':'show error';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));const stamp=document.querySelector('#storage-status');if(stamp)stamp.textContent='Guardado en este dispositivo.';return true}catch(e){const stamp=document.querySelector('#storage-status');if(stamp)stamp.textContent='No se pudo guardar. Exporta una copia de seguridad.';console.error(e);notify('No se pudo guardar. Revisa el espacio disponible.',false);return false}}
-function backupPayload(items=S){return {app:'recomendador',backupVersion:BACKUP_VERSION,appVersion:'0.5.9',exportedAt:new Date().toISOString(),records:items}}
+function backupPayload(items=S){return {app:'recomendador',backupVersion:BACKUP_VERSION,appVersion:'0.5.10',exportedAt:new Date().toISOString(),records:items}}
 function validateImport(value){const records=Array.isArray(value)?value:(value&&value.app==='recomendador'&&Array.isArray(value.records)?value.records:null);if(!records)throw new Error('Formato no reconocido. Se acepta una copia antigua (lista JSON) o una copia Recomendador v0.5.3.');if(!records.length)throw new Error('La copia no contiene registros.');const ids=new Set(),keys=new Set();for(let i=0;i<records.length;i++){const x=records[i];if(!x||typeof x!=='object'||!['p','l'].includes(x.k)||typeof x.t!=='string'||!x.t.trim())throw new Error(`Registro ${i+1}: falta un tipo válido o un título.`);if(x.n!=null&&(!Number.isFinite(Number(x.n))||Number(x.n)<0||Number(x.n)>10))throw new Error(`Registro ${i+1}: la nota debe estar entre 0 y 10.`);if(x.id!=null){if(ids.has(String(x.id)))throw new Error(`Hay IDs duplicados (${x.id}). No se importó nada.`);ids.add(String(x.id))}const key=x.k+'|'+x.t.trim().toLocaleLowerCase();if(keys.has(key))throw new Error(`Hay títulos duplicados: ${x.t}. No se importó nada.`);keys.add(key)}return records.map((x,i)=>({...x,id:x.id!=null&&Number.isInteger(Number(x.id))?Number(x.id):i+1}))}
 function exportBackup(){const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`recomendador-respaldo-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);$('#bk').value=JSON.stringify(backupPayload(),null,2);$('#bm').textContent=`Copia preparada: ${S.length} registros. También puedes guardar el archivo descargado.`}
 S=load();
@@ -112,7 +112,7 @@ function stats(){
    au=Object.entries(g).filter(e=>e[1].length>1).map(e=>[e[0],e[1].reduce((s,n)=>s+n,0)/e[1].length,e[1].length]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>`<li>${esc(e[0])} <span class="mu">${fn(e[1].toFixed(1))} · ${e[2]} libros</span></li>`).join('');
    au=au?`<h4>Autores mejor puntuados</h4><ol>${au}</ol>`:''}
   return `<section class="card"><h3>${k==='p'?'Películas':'Libros'}</h3><p>${L.length} en total · ${L.filter(x=>x.e===EST[k][0]).length} ${k==='p'?'vistas':'leídos'} · ${L.filter(x=>x.e==='pendiente').length} pendientes · ${L.filter(x=>x.e==='abandonado').length} abandonados</p><p>Nota promedio: <b>${avg}</b> (${R.length} con nota)</p>${dist.map((c,i)=>`<div class="bar"><span>${i+1}</span><div><i style="width:${c/mx*100}%"></i></div><em>${c}</em></div>`).join('')}<h4>Mejor puntuados</h4><ol>${top.map(x=>`<li>${esc(x.t)} <span class="mu">${fn(x.n)}</span></li>`).join('')}</ol>${au}</section>`}).join('');
- return `<section class="card"><h3>Acerca de Recomendador</h3><p>Versión <b>0.5.9</b></p></section>`+cards+`<section class="card"><h3>Datos y copia de seguridad</h3><p class="mu">La biblioteca se guarda en este navegador. Descarga periódicamente una copia JSON y consérvala fuera del dispositivo. La importación primero valida y previsualiza; no reemplaza tus datos sin una segunda confirmación.</p><p id="storage-status" class="mu">Guardado en este dispositivo.</p><textarea id="bk" placeholder="También puedes pegar aquí una copia JSON para revisarla antes de importar."></textarea><div class="ac"><button id="ex">Exportar JSON</button><button id="im" class="g">Revisar importación</button></div><p id="bm" class="mu" aria-live="polite"></p></section>`;
+ return `<section class="card"><h3>Acerca de Recomendador</h3><p>Versión <b>0.5.10</b></p></section>`+cards+`<section class="card"><h3>Datos y copia de seguridad</h3><p class="mu">La biblioteca se guarda en este navegador. Descarga periódicamente una copia JSON y consérvala fuera del dispositivo. La importación primero valida y previsualiza; no reemplaza tus datos sin una segunda confirmación.</p><p id="storage-status" class="mu">Guardado en este dispositivo.</p><textarea id="bk" placeholder="También puedes pegar aquí una copia JSON para revisarla antes de importar."></textarea><div class="ac"><button id="ex">Exportar JSON</button><button id="im" class="g">Revisar importación</button></div><p id="bm" class="mu" aria-live="polite"></p></section>`;
 }
 S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||'';x.like=!!x.like});
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -188,14 +188,14 @@ document.addEventListener('click',e=>{
  if(!t)return;
  const d=t.dataset,g=id=>S.find(v=>v.id==id);let h=1;
  if(d.rate)rateSheet(d.rate);
- else if(d.rt!=null){const x=g(d.id);x.n=+d.rt;if(x.n&&x.e!==EST[x.k][0]){x.e=EST[x.k][0];x.p=0;stamp(x)}save();$('#sh').hidden=true;render()}
+ else if(d.rt!=null){const x=g(d.id);x.n=+d.rt;if(x.n&&x.e!==EST[x.k][0]){x.e=EST[x.k][0];x.p=0;stamp(x)}if(save()){notify('✓ Nota actualizada');$('#sh').hidden=true;render()}}
  else if(d.ab)abSheet(d.ab);
- else if(d.mo){const x=g(d.id);if(d.mo==='Lo retomaré'){x.e='pendiente';x.m=d.mo;x.p=0}else{x.e='abandonado';x.m=d.mo;x.p=0;x.d2=today()}save();$('#sh').hidden=true;render()}
- else if(d.st){const x=g(d.st);x.e='en curso';x.p=0;x.d1=today();save();render()}
- else if(d.up||d.dn){const id=d.up||d.dn,Q=S.filter(x=>x.p>0).sort((a,b)=>a.p-b.p),i=Q.findIndex(x=>x.id==id),j=i+(d.up?-1:1);if(Q[j]){const a=Q[i].p;Q[i].p=Q[j].p;Q[j].p=a}save();render()}
- else if(d.dq){g(d.dq).p=0;save();render()}
- else if(d.qs){g(d.qs).p=mxp()+1;save();render()}
- else if(d.qc!=null){S.push({...ni(d.qc),p:mxp()+1});save();render()}
+ else if(d.mo){const x=g(d.id);if(d.mo==='Lo retomaré'){x.e='pendiente';x.m=d.mo;x.p=0}else{x.e='abandonado';x.m=d.mo;x.p=0;x.d2=today()}if(save()){notify('✓ Estado actualizado');$('#sh').hidden=true;render()}}
+ else if(d.st){const x=g(d.st);x.e='en curso';x.p=0;x.d1=today();if(save()){render();notify('✓ '+main(x)+' en curso')}}
+ else if(d.up||d.dn){const id=d.up||d.dn,Q=S.filter(x=>x.p>0).sort((a,b)=>a.p-b.p),i=Q.findIndex(x=>x.id==id),j=i+(d.up?-1:1);if(Q[j]){const a=Q[i].p;Q[i].p=Q[j].p;Q[j].p=a}if(save()){render();notify('✓ Orden de la cola actualizada')}}
+ else if(d.dq){const x=g(d.dq);x.p=0;if(save()){render();notify('✓ '+main(x)+' quitado de la cola')}}
+ else if(d.qs){const x=g(d.qs);x.p=mxp()+1;if(save()){render();notify('✓ '+main(x)+' agregado a la cola')}}
+ else if(d.qc!=null){const x={...ni(d.qc),p:mxp()+1};S.push(x);if(save()){render();notify('✓ '+main(x)+' agregado a la cola')}}
  else if(d.seen!=null){const n=ni(d.seen);delete n.id;ed={...n,e:EST[n.k][0]};sheet()}
  else if(d.ed){ed={...g(d.ed)};sheet()}
  else if(d.tg){const a=(ed.g||'').split(' ').filter(Boolean),i=a.indexOf(d.tg);if(i<0)a.push(d.tg);else a.splice(i,1);ed.g=a.join(' ');sheet()}
@@ -285,14 +285,14 @@ function render(){
  list();
 }
 document.addEventListener('click',e=>{
- const interestCat=e.target.closest('[data-interest-cat]');if(interestCat){const n=ni(interestCat.dataset.interestCat);n.p=mxp()+1;n.like=true;S.push(n);save();render();e.stopImmediatePropagation();e.preventDefault();return}const interest=e.target.closest('[data-interest]');if(interest){const x=S.find(v=>v.id==interest.dataset.interest);if(x){x.like=!x.like;if(x.like&&x.e==='pendiente'&&!(x.p>0))x.p=mxp()+1;save();render()}e.stopImmediatePropagation();e.preventDefault();return}
+ const interestCat=e.target.closest('[data-interest-cat]');if(interestCat){const n=ni(interestCat.dataset.interestCat);n.p=mxp()+1;n.like=true;S.push(n);save();render();e.stopImmediatePropagation();e.preventDefault();return}const interest=e.target.closest('[data-interest]');if(interest){const x=S.find(v=>v.id==interest.dataset.interest);if(x){x.like=!x.like;if(x.like&&x.e==='pendiente'&&!(x.p>0))x.p=mxp()+1;if(save()){render();notify(x.like?'♥ Añadido a Me interesa':'Me interesa desactivado')}}e.stopImmediatePropagation();e.preventDefault();return}
  const t=e.target.closest('[data-nt],[data-ntv],[data-sn],[data-nx],[data-dx]');if(!t)return;
  const d=t.dataset,g=id=>S.find(v=>v.id==id);
  if(d.nt)ntSheet(d.nt);
  else if(d.ntv!=null){const x=g(d.id);x.nt=+d.ntv;save();$('#sh').hidden=true;render()}
- else if(d.sn!=null){const n=ni(d.sn);n.e=EST[n.k][0];n.d2=today();S.push(n);save();render();rateSheet(n.id)}
- else if(d.nx!=null){const n=ni(d.nx);n.e='descartado';S.push(n);save();render()}
- else if(d.dx){const x=g(d.dx);x.e='descartado';x.p=0;save();render()}
+ else if(d.sn!=null){const n=ni(d.sn);n.e=EST[n.k][0];n.d2=today();S.push(n);if(save()){render();notify('✓ Obra registrada');rateSheet(n.id)}}
+ else if(d.nx!=null){const n=ni(d.nx);n.e='descartado';S.push(n);if(save()){render();notify('✓ Obra descartada')}}
+ else if(d.dx){const x=g(d.dx);x.e='descartado';x.p=0;if(save()){render();notify('✓ Obra descartada')}}
  e.stopImmediatePropagation();e.preventDefault();
 },true);
 const MOVIE_SEARCH_PROXY='https://recomendador-tmdb.joespa18.workers.dev';
@@ -397,9 +397,9 @@ document.addEventListener('click',function(e){
  if(t.dataset.f){flt=t.dataset.f;render();return;}
  if(t.id==='add'){ed={k:lk,t:'',o:'',ot:'',f:lk==='p'?'película':'libro',e:'pendiente',n:0,m:'',c:'',g:'',p:0,like:false};sheet();return;}
  if(t.classList.contains('row')&&t.dataset.id){const x=S.find(v=>v.id==t.dataset.id);if(x){ed={...x};sheet();}return;}
- if(t.id==='sv'){const title=(ed.t||'').trim();if(!title){t.textContent='Escribe un título';return;}ed.t=title;const raw=String(ed.n||'').trim().replace(',','.');ed.n=raw?Number(raw):0;if(!Number.isFinite(ed.n)||ed.n<0||ed.n>10){t.textContent='Nota inválida';return;}if(!ed.id){ed.id=Math.max(0,...S.map(x=>Number(x.id)||0))+1;ed.k=lk;ed.e='pendiente';ed.p=0;ed.like=!!ed.like;S.push(ed);}else S=S.map(x=>x.id===ed.id?ed:x);const saved=save();if(!saved)return;$('#sh').hidden=true;render();notify('✓ '+(ed.e==='pendiente'?'Agregado a pendientes':'Cambios guardados'));if(!ed.provider)enrichExactTitle(ed.k,ed.id,title);return;}
+ if(t.id==='sv'){const wasEditing=!!ed.id;const title=(ed.t||'').trim();if(!title){t.textContent='Escribe un título';return;}ed.t=title;const raw=String(ed.n||'').trim().replace(',','.');ed.n=raw?Number(raw):0;if(!Number.isFinite(ed.n)||ed.n<0||ed.n>10){t.textContent='Nota inválida';return;}if(!ed.id){ed.id=Math.max(0,...S.map(x=>Number(x.id)||0))+1;ed.k=lk;ed.e='pendiente';ed.p=0;ed.like=!!ed.like;S.push(ed);}else S=S.map(x=>x.id===ed.id?ed:x);const saved=save();if(!saved)return;$('#sh').hidden=true;render();notify(wasEditing?'✓ Cambios guardados':'✓ Título agregado');if(!ed.provider)enrichExactTitle(ed.k,ed.id,title);return;}
  if(t.id==='cx'){$('#sh').hidden=true;return;}
- if(t.id==='dl'){if(t.dataset.ok){S=S.filter(x=>x.id!==ed.id);save();$('#sh').hidden=true;render();}else{t.dataset.ok='1';t.textContent='Toca de nuevo para eliminar';}return;}
+ if(t.id==='dl'){if(t.dataset.ok){const deletedTitle=ed.t;S=S.filter(x=>x.id!==ed.id);if(save()){$('#sh').hidden=true;render();notify('✓ '+(ed.k==='p'?'Película':'Libro')+' eliminado: '+deletedTitle)}}else{t.dataset.ok='1';t.textContent='Toca de nuevo para eliminar';}return;}
  if(t.id==='ex'){exportBackup();return;}
  if(t.id==='im'){if(t.dataset.confirm==='1'&&importPreview){const prev=S,raw=localStorage.getItem(KEY);try{localStorage.setItem(KEY,JSON.stringify(importPreview));S=importPreview;importPreview=null;save();render();const msg=$('#bm');if(msg)msg.textContent='Importación completada: '+S.length+' registros.';t.textContent='Revisar importación';delete t.dataset.confirm;}catch(err){try{if(raw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,raw);}catch(ignore){}S=prev;const msg=$('#bm');if(msg)msg.textContent='No se pudo guardar la importación.';}}else{try{const records=validateImport(JSON.parse($('#bk').value));importPreview=records;const msg=$('#bm');if(msg)msg.textContent='Validación correcta: '+records.length+' registros. Pulsa nuevamente para confirmar el reemplazo.';t.textContent='Confirmar reemplazo';t.dataset.confirm='1';}catch(err){importPreview=null;const msg=$('#bm');if(msg)msg.textContent=err.message||'No se pudo validar la copia.';}}return;}
 });
@@ -407,7 +407,7 @@ document.addEventListener('click',function(e){
 let finishRating=null;
 document.addEventListener('click',e=>{
  const r=e.target.closest('[data-finish-rating]');if(r){finishRating=Number(r.dataset.finishRating);r.parentElement.querySelectorAll('[data-finish-rating]').forEach(b=>b.classList.toggle('on',b===r));e.preventDefault();e.stopImmediatePropagation();return;}
- const saveBtn=e.target.closest('#finish-save');if(saveBtn){const x=S.find(v=>v.id==saveBtn.dataset.finishId);if(!x)return;const date=$('#finish-date').value||today();if(!dateValid(date))return;x.e=EST[x.k][0];x.d2=date;x.p=0;if(finishRating!==null)x.n=finishRating;x.comment=$('#finish-comment').value.trim();save();finishRating=null;$('#sh').hidden=true;render();e.preventDefault();e.stopImmediatePropagation();}
+ const saveBtn=e.target.closest('#finish-save');if(saveBtn){const x=S.find(v=>v.id==saveBtn.dataset.finishId);if(!x)return;const date=$('#finish-date').value||today();if(!dateValid(date))return;x.e=EST[x.k][0];x.d2=date;x.p=0;if(finishRating!==null)x.n=finishRating;x.comment=$('#finish-comment').value.trim();if(save()){notify('✓ '+(x.k==='p'?'Película':'Libro')+' registrado como '+(x.k==='p'?'vista':'leído'));finishRating=null;$('#sh').hidden=true;render();}e.preventDefault();e.stopImmediatePropagation();}
 },true);
 render();
 
