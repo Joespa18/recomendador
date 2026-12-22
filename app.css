@@ -74,3 +74,5 @@ button:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
 }
 
 main .ac{justify-content:flex-start}
+
+.status-tag{flex:none;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:650;border:1px solid var(--bd);color:var(--mu)}.status-tag.new{background:#173b55;color:#8bd5ff;border-color:#27658d}.status-tag.known{background:#303030;color:#ddd}.discover-mode{margin-bottom:6px}
