@@ -80,3 +80,6 @@ main .ac{justify-content:flex-start}
 /* Buscador de Descubrir: selector integrado en la misma línea */
 .discover-tools select{width:auto;min-width:112px;max-width:132px;flex:none;margin:0;padding:10px 28px 10px 10px;background:var(--cd)}
 @media(max-width:380px){.discover-tools select{min-width:96px;padding-left:8px;padding-right:22px;font-size:14px}}
+
+/* v0.6.2 */
+.status-tag.queued{background:#3b3218;color:#f6cf72;border-color:#80672a}.status-tag.next{background:#173b2b;color:#8ee0ad;border-color:#276746}.status-tag.pending{background:#173b55;color:#8bd5ff;border-color:#27658d}.suggestion-number{float:left;color:var(--ac);font-weight:750;margin-right:7px;font-size:15px}.suggestion-number+.top{overflow:hidden}
