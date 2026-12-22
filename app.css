@@ -59,28 +59,18 @@ button:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
 #sh .sheet-close:hover{background:var(--bd);color:#fff}
 
 
-/* Ajustes de ergonomía móvil: acciones principales a la derecha */
-@media (max-width: 600px){
-  .fab{width:auto;display:block;margin-left:auto;margin-right:0}
-  .ac{justify-content:flex-end;flex-wrap:wrap}
-  #sh .ac button:not(.g){order:2;margin-left:auto}
-  #sh .ac .g{order:1}
-  #sh .ac button{min-height:42px}
-}
-
-
 /* Navegación y controles móviles: reglas con breakpoint ampliado */
 .tab.on{background:rgba(242,140,56,.18);border:1px solid var(--ac);color:#ffad66;box-shadow:inset 0 -3px 0 var(--ac),0 0 12px rgba(242,140,56,.16);font-weight:750}
 .discover-tools{display:flex;align-items:center;gap:8px;margin:4px 0 14px}
 .discover-tools input{flex:1;min-width:0;margin:0}
 .discover-tools .fab{width:auto;flex:none;margin:0;white-space:nowrap}
 @media screen and (max-width: 767px){
-  main .fab{width:auto!important;display:block;margin-left:auto!important;margin-right:0!important}
-  main .ac{justify-content:flex-end!important;flex-wrap:wrap}
-  #sh .ac{justify-content:flex-end!important;flex-wrap:wrap}
-  #sh .ac button{min-height:44px}
-  #sh .ac button:not(.g){order:2;margin-left:auto}
-  #sh .ac .g{order:1}
-  .discover-tools{gap:7px}
-  .discover-tools .fab{padding:10px 12px;font-size:14px}
+ #sh .ac{justify-content:flex-start;flex-wrap:wrap}
+ #sh .ac button{min-height:44px}
+ #sh .ac button:not(.g){order:2;margin-left:auto}
+ #sh .ac .g{order:1}
+ .discover-tools{gap:7px}
+ .discover-tools .fab{padding:10px 14px;font-size:18px}
 }
+
+main .ac{justify-content:flex-start}
