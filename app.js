@@ -303,7 +303,7 @@ function render(){
  const m=$('#main');
  if(tab==='s'){m.innerHTML=stats();return}
  const kc=`<div class='seg'>${[['p','🎬 Películas'],['l','📖 Libros']].map(a=>`<button class='${lk===a[0]?'on':''}' data-lk='${a[0]}'>${a[1]}</button>`).join('')}</div>`;
- if(tab==='d'){m.innerHTML=kc+descubrir();hydrateSuggestions();return}
+ if(tab==='d'){try{m.innerHTML=kc+descubrir();hydrateSuggestions()}catch(err){console.error('Error al renderizar Descubrir:',err);m.innerHTML=kc+`<section class='card'><h3>No se pudo cargar Descubrir</h3><p class='mu'>Se produjo un error al construir esta sección. Abre la consola del navegador (F12 → Console) y comparte el primer error rojo para corregirlo.</p><p class='mu'>Tus datos siguen guardados en este dispositivo.</p></section>`}return}
  const L=S.filter(x=>x.k===lk),f=flt==='todos'?EST[lk][0]:flt;
  const st=[EST[lk][0],'pendiente','confirmar','abandonado',...(lk==='p'?['incompleta']:[]),'descartado'];
  const ch=st.map(s=>{const n=s==='confirmar'?L.filter(x=>x.c).length:L.filter(x=>x.e===s).length;return `<button class='chip${f===s?' on':''}' data-f='${s}'>${s==='confirmar'?'Por confirmar':lab(lk,s)} ${n}</button>`}).join('');
