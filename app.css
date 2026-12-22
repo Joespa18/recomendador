@@ -57,3 +57,13 @@ button:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
 #sh .pn{position:relative;padding-top:42px}
 #sh .sheet-close{position:absolute;top:8px;right:12px;width:34px;height:34px;padding:0;border:1px solid var(--bd);border-radius:50%;background:var(--bg);color:var(--tx);font-size:25px;line-height:1;display:grid;place-items:center}
 #sh .sheet-close:hover{background:var(--bd);color:#fff}
+
+
+/* Ajustes de ergonomía móvil: acciones principales a la derecha */
+@media (max-width: 600px){
+  .fab{width:auto;display:block;margin-left:auto;margin-right:0}
+  .ac{justify-content:flex-end;flex-wrap:wrap}
+  #sh .ac button:not(.g){order:2;margin-left:auto}
+  #sh .ac .g{order:1}
+  #sh .ac button{min-height:42px}
+}
