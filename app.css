@@ -63,6 +63,8 @@ button:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
 .tab.on{background:rgba(242,140,56,.18);border:1px solid var(--ac);color:#ffad66;box-shadow:inset 0 -3px 0 var(--ac),0 0 12px rgba(242,140,56,.16);font-weight:750}
 .discover-tools{display:flex;align-items:center;gap:8px;margin:4px 0 14px}
 .discover-tools input{flex:1;min-width:0;margin:0}
+.discover-clear{flex:none;width:34px;height:34px;padding:0;border:1px solid var(--bd);border-radius:50%;background:var(--cd);color:var(--tx);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.discover-clear[hidden]{display:none}
 .discover-tools .fab{width:auto;flex:none;margin:0;white-space:nowrap}
 @media screen and (max-width: 767px){
  #sh .ac{justify-content:flex-start;flex-wrap:wrap}
