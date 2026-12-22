@@ -492,7 +492,7 @@ document.addEventListener('click',async e=>{
   if(dup){notify('Esta película ya está en tu biblioteca',false);e.preventDefault();e.stopImmediatePropagation();return;}
   const Q=S.filter(x=>x.k==='p'&&x.e==='pendiente'&&x.p>0&&!x.nextPick).sort((a,b)=>a.p-b.p);
   if(add.dataset.directorAdd==='queue'&&Q.length>=3)Q[Q.length-1].p=0;
-  const n={id:Math.max(0,...S.map(x=>Number(x.id)||0))+1,k:'p',t:w.original||w.title,o:w.original||w.title,originalTitle:w.original||w.title,director:selectedDirector?.name||'',year:w.year||'',genresText:(w.genres||[]).join(', '),overview:w.overview||'',provider:'tmdb',providerId:String(w.id),f:'película',e:'pendiente',n:0,p:add.dataset.directorAdd==='queue'?mxp()+1:0,like:false};
+  const n={id:Math.max(0,...S.map(x=>Number(x.id)||0))+1,k:'p',t:w.original||w.title,o:w.original||w.title,originalTitle:w.original||w.title,director:selectedDirector?.name||'',year:w.year||'',genresText:(w.genres||[]).join(', '),g:genreIdsToTags(w.genreIds||[]),overview:w.overview||'',provider:'tmdb',providerId:String(w.id),f:'película',e:'pendiente',n:0,p:add.dataset.directorAdd==='queue'?mxp()+1:0,like:false,suggestion:add.dataset.directorAdd==='suggestion'};
   S.push(n);if(save()){notify(add.dataset.directorAdd==='queue'?'✓ Película agregada a la cola':'✓ Película agregada a sugerencias');render();}
   e.preventDefault();e.stopImmediatePropagation();return;
  }
