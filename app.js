@@ -193,7 +193,7 @@ document.addEventListener('click',e=>{
  else if(d.ab)abSheet(d.ab);
  else if(d.mo){const x=g(d.id);if(d.mo==='Lo retomaré'){x.e='pendiente';x.m=d.mo;x.p=0}else{x.e='abandonado';x.m=d.mo;x.p=0;x.d2=today()}if(save()){notify('✓ Estado actualizado');$('#sh').hidden=true;render()}}
  else if(d.st){const x=g(d.st);x.e='en curso';x.p=0;x.d1=today();if(save()){render();notify('✓ '+main(x)+' en curso')}}
- else if(d.next){const chosen=g(d.next),old=S.find(x=>x.k===chosen.k&&x.nextPick);if(old&&old.id!==chosen.id){old.nextPick=false;old.p=1;S.filter(x=>x.k===chosen.k&&x.e==='pendiente'&&x.p>0&&!x.nextPick&&x.id!==old.id).forEach(x=>x.p++);}S.filter(x=>x.k===chosen.k&&x.e==='pendiente'&&x.p>0&&!x.nextPick&&x.id!==chosen.id).forEach(x=>x.p++);chosen.p=0;chosen.nextPick=true;if(save()){render();notify('✓ Próxima selección actualizada')}}
+ else if(d.next){const chosen=g(d.next),old=S.find(x=>x.k===chosen.k&&x.nextPick);if(old&&old.id!==chosen.id){old.nextPick=false;old.p=1;S.filter(x=>x.k===chosen.k&&x.e==='pendiente'&&x.p>0&&!x.nextPick&&x.id!==old.id&&x.id!==chosen.id).forEach(x=>x.p++);}chosen.p=0;chosen.nextPick=true;if(save()){render();notify('✓ Próxima selección actualizada')}}
  else if(d.nextRemove){const x=g(d.nextRemove);x.nextPick=false;x.p=1;S.filter(y=>y.k===x.k&&y.e==='pendiente'&&y.p>0&&y.id!==x.id).forEach(y=>y.p++);if(save()){render();notify('✓ Se quitó la próxima selección')}}
  else if(d.up||d.dn){const id=d.up||d.dn,Q=S.filter(x=>x.p>0&&!x.nextPick).sort((a,b)=>a.p-b.p),i=Q.findIndex(x=>x.id==id),j=i+(d.up?-1:1);if(Q[j]){const a=Q[i].p;Q[i].p=Q[j].p;Q[j].p=a}if(save()){render();notify('✓ Orden de la cola actualizada')}}
  else if(d.dq){const x=g(d.dq);x.p=0;if(save()){render();notify('✓ '+main(x)+' quitado de la cola')}}
@@ -261,7 +261,7 @@ function discoverSearch(k,query){
  const term=query.toLowerCase(),match=x=>[x.t,x.ot,x.originalTitle,x.localizedTitle,x.o,x.year,x.genresText].join(' ').toLowerCase().includes(term);
  const queued=S.filter(x=>x.k===k&&x.e==='pendiente'&&x.p>0&&!x.nextPick&&match(x));
  const added=S.filter(x=>x.k===k&&x.e==='pendiente'&&!x.p&&!x.nextPick&&match(x));
- const catalog=recs(k,'explorar',40).map(r=>r.x).filter(match);
+ const catalog=recs(k,'todo',CAT.length).map(r=>r.x).filter(match);
  const known=new Set([...queued,...added].map(x=>String(x.id)));
  const suggestions=catalog.filter(x=>x.i!=null||!known.has(String(x.id)));
  const card=(x,status,action)=>`<div class='card'><div class='top'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small><small>${esc(gen(x))}</small></div>${status?'<span class="bd">'+status+'</span>':''}</div><div class='ac'>${action}</div></div>`;
