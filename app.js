@@ -259,6 +259,7 @@ function recs(k,mode,n){
 const rc2=r=>{const x=r.x,p=Math.max(1,Math.min(99,Math.round(50+r.s*12+(x.like?10:0)))),c=x.i!=null,original=x.originalTitle||x.ot||x.t,localized=x.localizedTitle||'',person=x.k==='l'?(x.author||x.o):(x.director||x.o),year=x.year||'',genres=x.genresText||gen(x),overview=x.overview||x.description||'';return `<div class='card' data-suggest-title='${esc(x.t)}' data-suggest-kind='${x.k}'><div class='top'><div><b class='suggestion-original-title'>${esc(original)}</b><small class='suggestion-local-title'${localized&&localized!==original?'':' hidden'}>${esc(localized)}</small></div><div class='affinity-stack'><span class='bd n'>${p}%</span><button class='heart-btn${x.like?' on':''}' ${c?`data-interest-cat='${x.i}'`:`data-interest='${x.id}'`} aria-label='Me interesa' aria-pressed='${!!x.like}'>${x.like?'♥':'♡'}</button></div></div><small class='suggestion-person-year'>${esc([person,year].filter(Boolean).join(' · '))}</small><small class='suggestion-genres'>${esc(genres)}</small>${overview?`<details class='suggestion-details'><summary>Ver reseña</summary><p class='suggestion-overview'>${esc(overview)}</p></details>`:''}<div class='ac'><button ${c?`data-qc='${x.i}'`:`data-qs='${x.id}'`}>A mi cola</button><button class='g' ${c?`data-sn='${x.i}'`:`data-rate='${x.id}'`}>${x.k==='p'?'Ya la vi':'Ya lo leí'}</button><button class='g' ${c?`data-nx='${x.i}'`:`data-dx='${x.id}'`}>No me interesa</button></div></div>`};
 function discoverSearch(k,query){
  const term=query.toLowerCase(),match=x=>[x.t,x.ot,x.originalTitle,x.localizedTitle,x.o,x.year,x.genresText].join(' ').toLowerCase().includes(term);
+ const selected=S.find(x=>x.k===k&&x.e==='pendiente'&&x.nextPick&&match(x));
  const queued=S.filter(x=>x.k===k&&x.e==='pendiente'&&x.p>0&&!x.nextPick&&match(x));
  const added=S.filter(x=>x.k===k&&x.e==='pendiente'&&!x.p&&!x.nextPick&&match(x));
  const catalog=recs(k,'todo',CAT.length).map(r=>r.x).filter(match);
@@ -266,6 +267,7 @@ function discoverSearch(k,query){
  const suggestions=catalog.filter(x=>x.i!=null||!known.has(String(x.id)));
  const card=(x,status,action)=>`<div class='card'><div class='top'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small><small>${esc(gen(x))}</small></div>${status?'<span class="bd">'+status+'</span>':''}</div><div class='ac'>${action}</div></div>`;
  let out='';
+ if(selected)out+='<h3>Próxima selección</h3>'+card(selected,'Próxima',`<button class='g' data-next-remove='${selected.id}'>Quitar</button>`);
  if(queued.length)out+='<h3>En tu cola</h3>'+queued.map(x=>card(x,'En cola',`<button data-next='${x.id}'>Elegir próxima</button><button class='g' data-dq='${x.id}'>Quitar</button>`)).join('');
  if(added.length)out+='<h3>En tu biblioteca</h3>'+added.map(x=>card(x,'Pendiente',`<button data-qs='${x.id}'>Agregar a cola</button>`)).join('');
  if(suggestions.length)out+='<h3>Sugerencias</h3>'+suggestions.slice(0,15).map(x=>card(x,'Sugerencia',x.i!=null?`<button data-qc='${x.i}'>+ Cola</button>`:`<button data-qs='${x.id}'>+ Cola</button>`)).join('');
