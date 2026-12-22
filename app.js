@@ -1,10 +1,10 @@
 const EST={p:['visto','incompleta','pendiente','abandonado','descartado'],l:['leído','en curso','pendiente','abandonado','descartado']};
 const MOT=['No me gustó','No lo entendí','Mal momento','Lo retomaré'];
-const KEY='biblioteca-v1', BACKUP_VERSION=1;let S,tab='d',lk='p',flt='todos',q='',dq='',ed=null,importPreview=null;
+const KEY='biblioteca-v1', BACKUP_VERSION=1;let S,tab='b',lk='p',flt='todos',q='',dq='',ed=null,importPreview=null;
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed}}catch(e){console.warn('No se pudo leer la biblioteca local.',e)}return []}
 function notify(message,ok=true){let el=document.querySelector('#app-toast');if(!el){el=document.createElement('div');el.id='app-toast';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=message;el.className=ok?'show':'show error';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));const stamp=document.querySelector('#storage-status');if(stamp)stamp.textContent='Guardado en este dispositivo.';return true}catch(e){const stamp=document.querySelector('#storage-status');if(stamp)stamp.textContent='No se pudo guardar. Exporta una copia de seguridad.';console.error(e);notify('No se pudo guardar. Revisa el espacio disponible.',false);return false}}
-function backupPayload(items=S){return {app:'recomendador',backupVersion:BACKUP_VERSION,appVersion:'0.5.13',exportedAt:new Date().toISOString(),records:items}}
+function backupPayload(items=S){return {app:'recomendador',backupVersion:BACKUP_VERSION,appVersion:'0.5.14',exportedAt:new Date().toISOString(),records:items}}
 function validateImport(value){const records=Array.isArray(value)?value:(value&&value.app==='recomendador'&&Array.isArray(value.records)?value.records:null);if(!records)throw new Error('Formato no reconocido. Se acepta una copia antigua (lista JSON) o una copia Recomendador v0.5.3.');if(!records.length)throw new Error('La copia no contiene registros.');const ids=new Set(),keys=new Set();for(let i=0;i<records.length;i++){const x=records[i];if(!x||typeof x!=='object'||!['p','l'].includes(x.k)||typeof x.t!=='string'||!x.t.trim())throw new Error(`Registro ${i+1}: falta un tipo válido o un título.`);if(x.n!=null&&(!Number.isFinite(Number(x.n))||Number(x.n)<0||Number(x.n)>10))throw new Error(`Registro ${i+1}: la nota debe estar entre 0 y 10.`);if(x.id!=null){if(ids.has(String(x.id)))throw new Error(`Hay IDs duplicados (${x.id}). No se importó nada.`);ids.add(String(x.id))}const key=x.k+'|'+x.t.trim().toLocaleLowerCase();if(keys.has(key))throw new Error(`Hay títulos duplicados: ${x.t}. No se importó nada.`);keys.add(key)}return records.map((x,i)=>({...x,id:x.id!=null&&Number.isInteger(Number(x.id))?Number(x.id):i+1}))}
 function exportBackup(){const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`recomendador-respaldo-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);$('#bk').value=JSON.stringify(backupPayload(),null,2);$('#bm').textContent=`Copia preparada: ${S.length} registros. También puedes guardar el archivo descargado.`}
 S=load();
@@ -301,8 +301,8 @@ function render(){
  const kc=`<div class='seg'>${[['p','🎬 Películas'],['l','📖 Libros']].map(a=>`<button class='${lk===a[0]?'on':''}' data-lk='${a[0]}'>${a[1]}</button>`).join('')}</div>`;
  if(tab==='d'){m.innerHTML=kc+descubrir();hydrateSuggestions();return}
  const L=S.filter(x=>x.k===lk),f=flt==='todos'?EST[lk][0]:flt;
- const st=['pendiente',EST[lk][0],'confirmar','abandonado',...(lk==='p'?['incompleta']:[]),'descartado'];
- const ch=[...st,'confirmar'].map(s=>{const n=s==='confirmar'?L.filter(x=>x.c).length:L.filter(x=>x.e===s).length;return `<button class='chip${f===s?' on':''}' data-f='${s}'>${s==='confirmar'?'Por confirmar':lab(lk,s)} ${n}</button>`}).join('');
+ const st=[EST[lk][0],'pendiente','confirmar','abandonado',...(lk==='p'?['incompleta']:[]),'descartado'];
+ const ch=st.map(s=>{const n=s==='confirmar'?L.filter(x=>x.c).length:L.filter(x=>x.e===s).length;return `<button class='chip${f===s?' on':''}' data-f='${s}'>${s==='confirmar'?'Por confirmar':lab(lk,s)} ${n}</button>`}).join('');
  m.innerHTML=kc+`<button class='fab add-top' id='add'>+ Agregar ${lk==='p'?'película':'libro'}</button><input id='q' placeholder='Buscar en tu biblioteca…' value='${esc(q)}'><div class='chips'>${ch}</div><div id='ls'></div>`;
  list();
 }
