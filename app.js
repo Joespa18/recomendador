@@ -135,7 +135,7 @@ function rateSheet(id){
  $('#sh').innerHTML='<div class="pn"><h3>'+esc(main(x))+'</h3><p class="mu">'+(x.k==='p'?'¿Cuándo la viste?':'¿Cuándo lo leíste?')+' Puedes añadir una nota y un comentario si quieres.</p><label>Fecha<input id="finish-date" type="date" value="'+(x.d2||today())+'"></label><label>Nota (opcional)</label><div class="nb">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-finish-rating="'+n+'" class="'+(Number(x.n)===n?'on':'')+'">'+n+'</button>').join('')+'</div><label>Comentario (opcional)<textarea id="finish-comment">'+esc(x.comment||'')+'</textarea></label><div class="ac"><button id="finish-save" data-finish-id="'+id+'">Guardar</button><button class="g" id="cx">Cancelar</button></div></div>';
  openSheet();
 }
-function abSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>¿Por qué lo dejas?</p>${MOT.map(m=>`<button class='chip' style='display:block;width:100%;margin-bottom:8px;padding:12px' data-mo='${m}' data-id='${id}'>${m}</button>`).join('')}<div class='ac'><button class='g' id='cx'>Cancelar</button></div></div>`;$('#sh').hidden=false}
+function abSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>¿Por qué lo dejas?</p>${MOT.map(m=>`<button class='chip' style='display:block;width:100%;margin-bottom:8px;padding:12px' data-mo='${m}' data-id='${id}'>${m}</button>`).join('')}<div class='ac'><button class='g' id='cx'>Cancelar</button></div></div>`;openSheet()}
 const row=x=>`<div class='row' data-id='${x.id}'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small><small>${esc(gen(x))}${x.c?' · ⚠ '+esc(x.c):''}</small></div><span class='bd${x.n?' n':''}' data-rate='${x.id}'>${x.n?fn(x.n):x.e===EST[x.k][0]?'+ nota':esc(x.e)}</span></div>`;
 function list(){
  const L=S.filter(x=>x.k===lk&&(flt==='todos'||(flt==='confirmar'?x.c:x.e===flt))&&(x.t+' '+x.o+' '+(x.ot||'')).toLowerCase().includes(q.toLowerCase())).sort(cmp);
@@ -234,7 +234,7 @@ p|j|No|Pablo Larraín|hi hu
 p|j|Roma|Alfonso Cuarón|co hu hi`.split('\n'));
 
 const lab=(k,s)=>({visto:'Vistas',leído:'Leídos',abandonado:k==='p'?'Abandonadas':'Abandonados',pendiente:k==='p'?'Por ver':'Por leer',incompleta:'Incompletas',descartado:k==='p'?'Descartadas':'Descartados'})[s]||s;
-function ntSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>¿Cómo vas con él? Esta nota es provisional y ya ayuda a afinar tus sugerencias.</p><div class='nb'>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-ntv='${n}' data-id='${id}'>${n}</button>`).join('')}</div><div class='ac'><button class='g' id='cx'>Cancelar</button>${x.nt?`<button class='g' data-ntv='0' data-id='${id}'>Quitar</button>`:''}</div></div>`;$('#sh').hidden=false}
+function ntSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>¿Cómo vas con él? Esta nota es provisional y ya ayuda a afinar tus sugerencias.</p><div class='nb'>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-ntv='${n}' data-id='${id}'>${n}</button>`).join('')}</div><div class='ac'><button class='g' id='cx'>Cancelar</button>${x.nt?`<button class='g' data-ntv='0' data-id='${id}'>Quitar</button>`:''}</div></div>`;openSheet()}
 function prof(){const w={},now=Date.now();
  S.filter(x=>x.g).forEach(x=>{let v=null,wt=1;
   if(x.e===EST[x.k][0]&&x.n){v=x.n;const d=x.d2?(now-new Date(x.d2))/864e5:9999;wt=1+Math.exp(-d/120)}
