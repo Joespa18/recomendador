@@ -87,6 +87,7 @@ function list(){
  const L=S.filter(x=>x.k===tab&&(flt==='todos'||(flt==='confirmar'?x.c:x.e===flt))&&(x.t+' '+x.o).toLowerCase().includes(q.toLowerCase())).sort(cmp);
  $('#ls').innerHTML=L.map(x=>`<div class="row" data-id="${x.id}"><div><b>${esc(x.t)}</b><small>${esc(x.o)}${x.f?' · '+esc(x.f):''}${x.c?' · ⚠ '+esc(x.c):''}</small></div><span class="bd${x.n?' n':''}">${x.n?fn(x.n):esc(x.e)}</span></div>`).join('')||'<p class="mu">Sin resultados.</p>';
 }
+function openSheet(){const host=$('#sh'),panel=host.querySelector('.pn');if(panel&&!panel.querySelector('#sh-close')){const close=document.createElement('button');close.id='sh-close';close.type='button';close.className='sheet-close';close.setAttribute('aria-label','Cerrar formulario');close.title='Cerrar';close.textContent='×';panel.appendChild(close)}host.hidden=false}
 function sheet(){
  const x=ed,k=x.k,E=EST[k];
  $('#sh').innerHTML=`<div class="pn"><h3>${x.id?'Editar':'Nuevo'} ${k==='p'?'película':'libro'}</h3>
@@ -99,7 +100,7 @@ function sheet(){
  ${x.e==='abandonado'||x.e==='incompleta'?`<label>Motivo<input data-i="m" list="ml" value="${esc(x.m)}"><datalist id="ml">${MOT.map(s=>`<option value="${s}">`).join('')}</datalist></label>`:''}
  <label>Por confirmar (borra el texto cuando lo verifiques)<input data-i="c" value="${esc(x.c)}"></label>
  <div class="ac"><button id="sv">${x.id?'Guardar':'Agregar'}</button><button id="cx" class="g">Cancelar</button>${x.id?'<button id="dl" class="g">Eliminar</button>':''}</div></div>`;
- $('#sh').hidden=false;
+ openSheet();
 }
 function stats(){
  const cards=['p','l'].map(k=>{
@@ -132,7 +133,7 @@ function stamp(x){const t=today();if(x.e==='en curso')x.d1=x.d1||t;else x.d2=x.d
 function rateSheet(id){
  const x=S.find(v=>v.id==id);if(!x)return;finishRating=null;
  $('#sh').innerHTML='<div class="pn"><h3>'+esc(main(x))+'</h3><p class="mu">'+(x.k==='p'?'¿Cuándo la viste?':'¿Cuándo lo leíste?')+' Puedes añadir una nota y un comentario si quieres.</p><label>Fecha<input id="finish-date" type="date" value="'+(x.d2||today())+'"></label><label>Nota (opcional)</label><div class="nb">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<button data-finish-rating="'+n+'" class="'+(Number(x.n)===n?'on':'')+'">'+n+'</button>').join('')+'</div><label>Comentario (opcional)<textarea id="finish-comment">'+esc(x.comment||'')+'</textarea></label><div class="ac"><button id="finish-save" data-finish-id="'+id+'">Guardar</button><button class="g" id="cx">Cancelar</button></div></div>';
- $('#sh').hidden=false;
+ openSheet();
 }
 function abSheet(id){const x=S.find(v=>v.id==id);$('#sh').innerHTML=`<div class='pn'><h3>${esc(main(x))}</h3><p class='mu'>¿Por qué lo dejas?</p>${MOT.map(m=>`<button class='chip' style='display:block;width:100%;margin-bottom:8px;padding:12px' data-mo='${m}' data-id='${id}'>${m}</button>`).join('')}<div class='ac'><button class='g' id='cx'>Cancelar</button></div></div>`;$('#sh').hidden=false}
 const row=x=>`<div class='row' data-id='${x.id}'><div><b>${esc(main(x))}</b><small>${esc(line2(x))}</small><small>${esc(gen(x))}${x.c?' · ⚠ '+esc(x.c):''}</small></div><span class='bd${x.n?' n':''}' data-rate='${x.id}'>${x.n?fn(x.n):x.e===EST[x.k][0]?'+ nota':esc(x.e)}</span></div>`;
@@ -150,7 +151,7 @@ function sheet(){
   const E=EST[k];
   $('#sh').innerHTML='<div class="pn"><h3>Editar '+(k==='p'?'película':'libro')+'</h3><label>Título<input data-i="t" value="'+esc(x.t)+'"></label><label>'+(k==='p'?'Título original':'Autor')+'<input data-i="o" value="'+esc(x.o)+'"></label><label>Estado<select data-i="e">'+E.map(v=>'<option'+(v===x.e?' selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Nota (opcional)<input data-i="n" type="text" inputmode="decimal" value="'+esc(x.n||'')+'"></label><label>Comentario (opcional)<textarea data-i="comment">'+esc(x.comment||'')+'</textarea></label><div class="ac"><button id="sv">Guardar</button><button id="cx" class="g">Cancelar</button><button id="dl" class="g">Eliminar</button></div></div>';
  }
- $('#sh').hidden=false;
+ openSheet();
 }
 function prof(){const w={},now=Date.now();
  S.filter(x=>x.e===EST[x.k][0]&&x.n&&x.g).forEach(x=>{const d=x.d2?(now-new Date(x.d2))/864e5:9999,wt=1+Math.exp(-d/120);x.g.split(' ').forEach(g=>{const a=w[g]=w[g]||{s:0,w:0};a.s+=wt*(x.n-7);a.w+=wt})});
@@ -409,6 +410,7 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('[data-finish-rating]');if(r){finishRating=Number(r.dataset.finishRating);r.parentElement.querySelectorAll('[data-finish-rating]').forEach(b=>b.classList.toggle('on',b===r));e.preventDefault();e.stopImmediatePropagation();return;}
  const saveBtn=e.target.closest('#finish-save');if(saveBtn){const x=S.find(v=>v.id==saveBtn.dataset.finishId);if(!x)return;const date=$('#finish-date').value||today();if(!dateValid(date))return;x.e=EST[x.k][0];x.d2=date;x.p=0;if(finishRating!==null)x.n=finishRating;x.comment=$('#finish-comment').value.trim();if(save()){notify('✓ '+(x.k==='p'?'Película':'Libro')+' registrado como '+(x.k==='p'?'vista':'leído'));finishRating=null;$('#sh').hidden=true;render();}e.preventDefault();e.stopImmediatePropagation();}
 },true);
+document.addEventListener('click',function(e){if(e.target.closest('#sh-close')){e.preventDefault();e.stopImmediatePropagation();$('#sh').hidden=true;return}if(e.target.id==='sh'){$('#sh').hidden=true}},true);
 render();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
