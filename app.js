@@ -116,6 +116,8 @@ function stats(){
  return `<section class="card"><h3>Acerca de Recomendador</h3><p>Versión <b>0.6.1</b></p></section>`+cards+`<section class="card"><h3>Datos y copia de seguridad</h3><p class="mu">La biblioteca se guarda en este navegador. Descarga periódicamente una copia JSON y consérvala fuera del dispositivo. La importación primero valida y previsualiza; no reemplaza tus datos sin una segunda confirmación.</p><p id="storage-status" class="mu">Guardado en este dispositivo.</p><textarea id="bk" placeholder="También puedes pegar aquí una copia JSON para revisarla antes de importar."></textarea><div class="ac"><button id="ex">Exportar JSON</button><button id="im" class="g">Revisar importación</button></div><p id="bm" class="mu" aria-live="polite"></p></section>`;
 }
 S.forEach(x=>{x.p=x.p||0;x.ot=x.ot||'';x.like=!!x.like});
+// Límite de seguridad: conservar solo las tres primeras posiciones de cola por películas.
+{const q=S.filter(x=>x.k==='p'&&x.e==='pendiente'&&x.p>0&&!x.nextPick).sort((a,b)=>a.p-b.p);q.slice(3).forEach(x=>x.p=0);}
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fd=d=>new Date(d+'T00:00').toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
 const isoToCL=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.slice(8,10)+'-'+v.slice(5,7)+'-'+v.slice(0,4):(v||'');
