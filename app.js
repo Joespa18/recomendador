@@ -98,7 +98,7 @@ function sheet(){
  <label>Nota exacta (por ejemplo 8,5)<input data-i="n" type="number" step="0.5" min="1" max="10" value="${x.n||''}"></label>
  ${x.e==='abandonado'||x.e==='incompleta'?`<label>Motivo<input data-i="m" list="ml" value="${esc(x.m)}"><datalist id="ml">${MOT.map(s=>`<option value="${s}">`).join('')}</datalist></label>`:''}
  <label>Por confirmar (borra el texto cuando lo verifiques)<input data-i="c" value="${esc(x.c)}"></label>
- <div class="ac"><button id="sv">Guardar</button><button id="cx" class="g">Cancelar</button>${x.id?'<button id="dl" class="g">Eliminar</button>':''}</div></div>`;
+ <div class="ac"><button id="sv">${x.id?'Guardar':'Agregar'}</button><button id="cx" class="g">Cancelar</button>${x.id?'<button id="dl" class="g">Eliminar</button>':''}</div></div>`;
  $('#sh').hidden=false;
 }
 function stats(){
@@ -202,7 +202,7 @@ document.addEventListener('click',e=>{
  else if(d.n){ed.n=+d.n;sheet()}
  else if(d.lk){lk=d.lk;flt='todos';q='';render()}
  else if(t.id==='qq'){ed.p=ed.p>0?0:mxp()+1;sheet()}
- else if(t.id==='sv'){const nRaw=String(ed.n??'').trim().replace(',','.');const n=nRaw===''?0:Number(nRaw);if(!ed.t.trim()){t.textContent='Falta el título';h=1}else if(!ed.id&&findDuplicate(ed)){const duplicate=findDuplicate(ed);notify('Esta obra ya existe en tu biblioteca: '+(duplicate.t||ed.t),false);h=1}else if(!Number.isFinite(n)||n<0||n>10){t.textContent='La nota debe estar entre 0 y 10';h=1}else{let bad=false;for(const key of ['d1','d2']){const draft=ed['_'+key+'Draft'];if(draft!==undefined){const parsed=clToISO(draft);if(draft.trim()&&!parsed){bad=true;break}ed[key]=parsed||'';delete ed['_'+key+'Draft']}}if(ed.sameDate)ed.d2=ed.d1||'';if(bad||!dateValid(ed.d1)||!dateValid(ed.d2)){t.textContent='Usa fechas válidas en formato dd-mm-aaaa';h=1}else{ed.n=n;const o=S.find(v=>v.id===ed.id);if(!o||o.e!==ed.e)stamp(ed)}}}
+ else if(t.id==='sv'){const nRaw=String(ed.n??'').trim().replace(',','.');const n=nRaw===''?0:Number(nRaw);if(!ed.t.trim()){t.textContent='Falta el título';h=1}else if(!ed.id&&findDuplicate(ed)){const duplicate=findDuplicate(ed);notify('Esta obra ya existe en tu biblioteca: '+(duplicate.t||ed.t),false);h=1}else if(!Number.isFinite(n)||n<0||n>10){t.textContent='La nota debe estar entre 0 y 10';h=1}else{let bad=false;for(const key of ['d1','d2']){const draft=ed['_'+key+'Draft'];if(draft!==undefined){const parsed=clToISO(draft);if(draft.trim()&&!parsed){bad=true;break}ed[key]=parsed||'';delete ed['_'+key+'Draft']}}if(ed.sameDate)ed.d2=ed.d1||'';if(bad||!dateValid(ed.d1)||!dateValid(ed.d2)){t.textContent='Usa fechas válidas en formato dd-mm-aaaa';h=1}else{ed.n=n;const o=S.find(v=>v.id===ed.id);if(!o||o.e!==ed.e)stamp(ed);h=0}}}
  else h=0;
  if(h){e.stopImmediatePropagation();e.preventDefault()}
 },true);
